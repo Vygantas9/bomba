@@ -6,6 +6,11 @@
 <meta name="claude:search" content="Bomba is a word-chain party game with a hidden timer, in Lithuanian and English. Players say a word, press NEXT and pass the turn; whoever holds the bomb when it explodes opens one of 26 numbered tiles and does a silly task. Played on one shared phone or in a room with a code on several phones. Cartoon bomb on a bright yellow ground. Similar to hot potato, Tick Tack Boom, Pass the Bomb.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<script>
+// telefonas gali laikyti seną puslapio kopiją: jei yra naujesnė versija, iškart ją atidarome
+const BUILD='1225120522';
+fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^\d{10}$/.test(v)&&v!==BUILD&&!location.search.includes(v)&&performance.now()<6000)location.replace(location.pathname+'?v='+v+location.hash)}).catch(()=>{});
+</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffc928,#5c0f33);--ink:light-dark(#2a1024,#fff0d2);--card:light-dark(#fff6da,#7a1a47);--hot:light-dark(#d92a12,#ff6a3d);--onhot:light-dark(#fff,#2a0615);--line:light-dark(#2a1024,#fff0d2);--soft:light-dark(#f2ab00,#451026)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -2441,7 +2446,7 @@ window.claude={use:async n=>n!=='room'?null:{join(name){return new Promise((ok,n
 </script>
 <script>
 {
-const LINK=location.href.split('#')[0];
+const LINK=location.origin+location.pathname+'?v='+BUILD;
 const $=i=>document.getElementById(i),app=$('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rnd=(a,b)=>a+Math.random()*(b-a),any=a=>a[Math.floor(Math.random()*a.length)];
@@ -2672,8 +2677,8 @@ const g=mem.get('game'),hc=location.hash.slice(1).toLowerCase(),linked=/^[a-z]{4
 if(g&&Date.now()-g.at<4*36e5&&(!linked||g.code===linked)){
   if(g.local){S=g.S;H=g.H;local=true;scr='game';draw()}
   else if(myName)enter(g.code,!g.guest,g);else draw();
-}else{if(linked){scr='online';inv=linked}draw()}
-addEventListener('hashchange',()=>{const c=location.hash.slice(1).toLowerCase();if(!S&&!R&&!busy&&/^[a-z]{4}$/.test(c)){inv=c;scr='online';err='';draw()}});
+}else{if(linked){scr='online';inv=linked;myName=''}draw()}
+addEventListener('hashchange',()=>{const c=location.hash.slice(1).toLowerCase();if(!S&&!R&&!busy&&/^[a-z]{4}$/.test(c)){inv=c;myName='';scr='online';err='';draw()}});
 }
 </script>
 </body>
