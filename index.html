@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <script>
 // telefonas gali laikyti seną puslapio kopiją: jei yra naujesnė versija, iškart ją atidarome
-const BUILD='1225133342';
+const BUILD='1225133916';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^\d{10}$/.test(v)&&v!==BUILD&&!location.search.includes(v)&&performance.now()<6000){const n=new URLSearchParams(location.search).get('n');location.replace(location.pathname+'?v='+v+(n?'&n='+encodeURIComponent(n):'')+((location.search.match(/&g=(mem|spy)/)||[''])[0])+location.hash)}}).catch(()=>{});
 </script>
 <style>
@@ -2496,8 +2496,8 @@ asks:'Klausia',asks2:'Jei klausė tavęs – atsakyk garsiai ir paspausk mygtuk�
 gh:'Kokia tai vieta?',gh2:'Turi tik vieną spėjimą.',ghw:'– šnipas!',ghw2:'Dabar jis spėja vietą…',vh:'Kas yra šnipas?',vh2:'Balsuok slapta.',vdone:'Balsas priimtas. Laukiam kitų.',vn:'Balsavo:',vend:'Baigti balsavimą',
 rw:{caught:'Šnipas pagautas!',missed:'Šnipas liko nepagautas!',right:'Šnipas atspėjo!',wrong:'Šnipas suklydo!'},danger:'Pavojaus zonoje',pen:'Bausmė laukia',cont:'TOLIAU',waith:'Toliau tęsia adminas.',surv:'Išlikimo turnyras',fast:'Greičiausias teisingas atsakymas išgelbsti!',blocked:'Neteisingai! Lauk kito klausimo.',ansd:'Atsakyta…',watchq:'Stebėk, kas išsigelbės.',saved:'Išsigelbėjo',nosaved:'Niekas neišsigelbėjo. Bus kitas klausimas.',skipq:'Praleisti klausimą',
 stays:'lieka! −1 taškas',leaves:'iškrenta!',rend:'Raundas baigtas',nround:'NAUJAS RAUNDAS',tvq:'Ar užduotį atliko?',stay2:'Likti',kick2:'Išmesti',tvw:'Atlik užduotį – kiti balsuos.',tieh:'Balsai lygūs. Spręsk tu:',tiew:'Balsai lygūs. Sprendžia adminas.',home:'Vakarėlio žaidimai',choosee:'Ką žaisime?',gn:{bomb:'Bomba',mem:'Atminties ruletė',spy:'Slaptasis šnipas'},sm:'Pasakok apie save, klausyk kitų ir prisimink, kas ką sakė.',
-rm2:['Kiekvienas gauna sakinio pradžią, garsiai ją perskaito ir pabaigia apie save. Klausykis atidžiai!','Kai visi papasakoja, telefonas atsitiktinai klausia: kaip savo sakinį pabaigė kitas žaidėjas?','Atspėjai – gauni tašką. Ar teisingai, patvirtina tas, apie kurį klausta.','Suklydai – renkiesi skaičių nuo 1 iki 26 ir atlieki užduotį. Atlikus minusuojamas taškas, neatlikus – iškrenti ir toliau tik stebi.','Laimi paskutinis likęs. Adminas gali baigti ir anksčiau – tada laimi daugiausia taškų turintis žaidėjas.'],
-wg:'Žaidžiam:',chg:'Pakeisti žaidimą',chq:'Į kokį žaidimą keisti?',wgs:'Žaidėjai lieka kambaryje.',lapq:'Kiek faktų pasakys kiekvienas?',lap1:'Po 1',lap2:'Po 2',msgm:'kviečia žaisti „Atminties ruletę“!',
+rm2:['Kiekvienas gauna sakinio pradžią, garsiai ją perskaito ir pabaigia apie save. Pirmas visiems – kokios dovanos norėtų. Klausykis atidžiai!','Kai visi papasakoja, telefonas atsitiktinai klausia: kaip savo sakinį pabaigė kitas žaidėjas?','Atspėjai – gauni tašką. Ar teisingai, patvirtina tas, apie kurį klausta.','Suklydai – renkiesi skaičių nuo 1 iki 26 ir atlieki užduotį. Atlikus minusuojamas taškas, neatlikus – iškrenti ir toliau tik stebi.','Laimi paskutinis likęs. Adminas gali baigti ir anksčiau – tada laimi daugiausia taškų turintis žaidėjas.'],
+wg:'Žaidžiam:',chg:'Pakeisti žaidimą',chq:'Į kokį žaidimą keisti?',wgs:'Žaidėjai lieka kambaryje.',lapq:'Kiek sakinių pabaigs kiekvienas?',lapn:'Ir dar vieną visi – kokios dovanos norėtų.',lap1:'Po 1',lap2:'Po 2',msgm:'kviečia žaisti „Atminties ruletę“!',
 fact:'Faktas',speak:'Tavo eilė kalbėti!',aloud:'Garsiai perskaityk ir pabaik sakinį.',said:'PASAKIAU',talks:'Kalba',listen:'Klausykis ir įsimink – vėliau paklaus!',
 guess:'Spėja',youg:'Tavo eilė spėti!',what:n=>`Kaip šį sakinį pabaigė ${n}?`,sayit:'Garsiai pasakyk savo spėjimą.',conf:'Patvirtina',isit:'Ar atspėjo?',right:'TEISINGAI',wrong:'NETEISINGAI',did:'ATLIKO',didnt:'NEATLIKO',ver:'Ar užduotį atliko, sprendžia',
 winner:'Laimėjo',winners:'Lygiosios! Laimėjo',elim:'iškrito',newg:'NAUJAS ŽAIDIMAS',other:'Grįžti į kambarį',waitn:'Adminas gali pradėti naują žaidimą.',ares:'Baigti ir rodyti rezultatus',aress:'Laimi daugiausia taškų turintis žaidėjas.',t:'Bomba',sub:'Pasakyk žodį, spausk TOLIAU ir melskis, kad nesprogtų pas tave.',one:'Žaisti vienu telefonu',many:'Kiekvienas su savo telefonu',rules:'Taisyklės',
@@ -2516,8 +2516,8 @@ asks:'Asking',asks2:'If you were asked, answer out loud and press the button.',y
 gh:'What is the place?',gh2:'You get only one guess.',ghw:'is the spy!',ghw2:'Now they’re guessing the place…',vh:'Who is the spy?',vh2:'Vote in secret.',vdone:'Vote received. Waiting for the others.',vn:'Voted:',vend:'End the vote',
 rw:{caught:'The spy is caught!',missed:'The spy got away!',right:'The spy guessed it!',wrong:'The spy got it wrong!'},danger:'In the danger zone',pen:'Penalty for',cont:'CONTINUE',waith:'The host continues.',surv:'Survival quiz',fast:'The fastest correct answer is saved!',blocked:'Wrong! Wait for the next question.',ansd:'Answered…',watchq:'Watch who gets saved.',saved:'Saved:',nosaved:'Nobody was saved. Another question is coming.',skipq:'Skip the question',
 stays:'stays! −1 point',leaves:'is out!',rend:'Round over',nround:'NEW ROUND',tvq:'Did they do the task?',stay2:'Stay',kick2:'Out',tvw:'Do the task – the others will vote.',tieh:'It’s a tie. You decide:',tiew:'It’s a tie. The host decides.',home:'Party games',choosee:'What shall we play?',gn:{bomb:'Bomb',mem:'Memory roulette',spy:'Secret spy'},sm:'Share something about yourself, listen to the others and remember who said what.',
-rm2:['Everyone gets the beginning of a sentence, reads it out loud and finishes it about themselves. Listen carefully!','When everyone has spoken, the phone asks at random: how did another player finish their sentence?','Guess right and you get a point. The person asked about confirms the answer.','Guess wrong and you pick a number from 1 to 26 and do the task. Doing it costs a point; if you don’t, you’re out and only watch.','The last player left wins. The host can end earlier – then the most points win.'],
-wg:'Playing:',chg:'Change the game',chq:'Which game instead?',wgs:'Players stay in the room.',lapq:'How many facts does each player share?',lap1:'1 each',lap2:'2 each',msgm:'invites you to play Memory roulette!',
+rm2:['Everyone gets the beginning of a sentence, reads it out loud and finishes it about themselves. The first is the same for all: the gift they would like. Listen carefully!','When everyone has spoken, the phone asks at random: how did another player finish their sentence?','Guess right and you get a point. The person asked about confirms the answer.','Guess wrong and you pick a number from 1 to 26 and do the task. Doing it costs a point; if you don’t, you’re out and only watch.','The last player left wins. The host can end earlier – then the most points win.'],
+wg:'Playing:',chg:'Change the game',chq:'Which game instead?',wgs:'Players stay in the room.',lapq:'How many sentences does each player finish?',lapn:'Plus one for everyone – the gift they would like.',lap1:'1 each',lap2:'2 each',msgm:'invites you to play Memory roulette!',
 fact:'Fact',speak:'Your turn to talk!',aloud:'Read it out loud and finish the sentence.',said:'DONE',talks:'Talking',listen:'Listen and remember – you’ll be asked later!',
 guess:'Guessing',youg:'Your turn to guess!',what:n=>`How did ${n} finish this sentence?`,sayit:'Say your guess out loud.',conf:'Confirmed by',isit:'Did they get it right?',right:'CORRECT',wrong:'WRONG',did:'DONE',didnt:'NOT DONE',ver:'The task is judged by',
 winner:'Winner',winners:'It’s a tie! Winners',elim:'out',newg:'NEW GAME',other:'Back to the room',waitn:'The host can start a new game.',ares:'End and show results',aress:'The player with the most points wins.',t:'Bomb',sub:'Say a word, hit NEXT and pray it doesn’t blow up on you.',one:'Play on one phone',many:'Everyone on their own phone',rules:'Rules',
@@ -2670,7 +2670,10 @@ const Q=[["Į negyvenamą salą pasiimčiau…", "To a desert island I would tak
 ["Kvailiausias mano pirkinys buvo…", "The silliest thing I have ever bought is…"],
 ["Šiandien man labiausiai patiko…", "What I liked most about today was…"],
 ["Jei vieną dieną valdyčiau šalį, įvesčiau tokį įstatymą: …", "If I ruled the country for a day, I would introduce this law: …"],
-["Pirmuosius savo pinigus gavau už…", "I earned my first money by…"]];
+["Pirmuosius savo pinigus gavau už…", "I earned my first money by…"],
+["Per Kalėdas dovanų norėčiau gauti…", "For Christmas I would like to get…"],
+["Per gimtadienį dovanų norėčiau gauti…", "For my birthday I would like to get…"]];
+const GIFT=[Q.length-2,Q.length-1]; // dovanų sakinys: vieną iš šių dviejų gauna kiekvienas žaidėjas
 const K2=[
 [0,'Rūpestingas padavėjas','Atsistok, mandagiai paklausk kaimyno iš kairės, ar jam ko nors netrūksta, ir įpilk jam vandens tarsi prabangiame restorane.','Attentive waiter','Stand up, politely ask your neighbour on the left if they need anything, and pour them some water as if in a fancy restaurant.'],
 [0,'Greitakalbės iššūkis','Greitai ir aiškiai 3 kartus iš eilės pasakyk: „Pakopa po pakopos, pakopa po pakopos“.','Tongue-twister challenge','Say it quickly and clearly 3 times in a row: “Red lorry, yellow lorry”.'],
@@ -2707,10 +2710,12 @@ function memStart(){
   Object.assign(H,{sp:{},facts:[],asked:[],qs:[]});factNext()}
 function factNext(){ // I fazė: visi po kartą, atsitiktine tvarka
   const on=S.pl.filter(p=>!p.off),sp=p=>H.sp[p.id]||0,low=Math.min(...on.map(sp));
-  if(!on.length||low>=S.laps)return quizNext();
+  const all=S.laps+1;if(!on.length||low>=all)return quizNext(); // +1 – dovanos sakinys
   const p=other(on.filter(p=>sp(p)===low),S.pl[S.act]);S.act=S.pl.indexOf(p);
-  let q=Q.map((_,i)=>i).filter(i=>!H.qs.includes(i));if(!q.length)q=Q.map((_,i)=>i).filter(i=>!H.facts.some(f=>f[0]===p.id&&f[1]===i));
-  S.q=any(q);H.qs.push(S.q);S.fi=[on.reduce((a,p)=>a+Math.min(S.laps,sp(p)),0)+1,on.length*S.laps];S.ph='fact';S.turn++;commit()}
+  let q;
+  if(!sp(p)){H.gift||={};q=H.gift[p.id]==null?GIFT:GIFT.filter(i=>i!==H.gift[p.id])} // kitame žaidime – kita proga
+  else{const rest=Q.map((_,i)=>i).filter(i=>!GIFT.includes(i));q=rest.filter(i=>!H.qs.includes(i));if(!q.length)q=rest.filter(i=>!H.facts.some(f=>f[0]===p.id&&f[1]===i))}
+  S.q=any(q);if(!sp(p))H.gift[p.id]=S.q;H.qs.push(S.q);S.fi=[on.reduce((a,p)=>a+Math.min(all,sp(p)),0)+1,on.length*all];S.ph='fact';S.turn++;commit()}
 function quizNext(){ // II fazė: atsitiktinis spėjantis ir atsitiktinis kito žmogaus faktas
   const live=S.pl.filter(p=>!p.out);if(live.length<2)return over();
   const on=live.filter(p=>!p.off),g=other(on.length?on:live,S.pl[S.act]);
@@ -2727,7 +2732,7 @@ function memIntent(id,m){
   else if(S.ph==='ask'&&id===judge().id&&two(m.j)){if(m.j[1]===1){me.pt=(me.pt||0)+1;quizNext()}else{if(S.used.length>=K2.length)S.used=[];S.ph='pick';commit()}}
   else if(S.ph==='task'&&id===keeper().id&&two(m.d)){if(m.d[1]===1)me.pt=(me.pt||0)-1;else me.out=1;quizNext()}
 }
-function memSkip(){if(S.ph==='fact'){H.sp[cur().id]=S.laps;factNext()}else quizNext()}
+function memSkip(){if(S.ph==='fact'){H.sp[cur().id]=S.laps+1;factNext()}else quizNext()}
 function memView(ph,t,me,c,adm){
   const EN=lang==='en'?1:0,q=esc((Q[S.q]||Q[0])[EN]),sk=adm&&c.off?`<button class="bare" data-a="mskip">${t.skip}</button>`:'';
   if(ph==='fact')return`<p class="note">${t.fact} ${esc(S.fi?.[0])} / ${esc(S.fi?.[1])}</p>`+(me?`<h2>${local?esc(c.n):t.speak}</h2><div class="task"><p class="qq">${q}</p></div><p>${t.aloud}</p><button class="go hold" data-a="said" disabled>${t.said}</button>`:`<h2>${t.talks}: ${esc(c.n)}</h2><p>${t.listen}</p>${chips()}`)+sk;
@@ -2956,7 +2961,7 @@ $('b1').setAttribute('d',star(17,99,66,2.3));$('b2').setAttribute('d',star(15,80
 const need=()=>S?.g==='spy'?3:2;
 const chips=()=>`<ul class="chips">${S.pl.map((p,i)=>`<li class="${i===S.act&&S.ph!=='react'?'on':''} ${p.off||p.out||p.w?'off':''}">${esc(p.n)}${S.g!=='bomb'?S.ph==='fact'||S.ph==='lobby'?'':` <b>${esc(p.pt||0)}</b>`:''}${p.x?` <span aria-label="${L().blown}">×${esc(p.x)}</span>`:''}</li>`).join('')}</ul>`;
 const pick2=()=>{const c=S?S.lang:wl;return`<div class="wl"><b>${L().wlq}</b><div class="row">${['lt','en'].map(k=>`<button data-a="wl" data-l="${k}" aria-pressed="${c===k}">${L()[k]}</button>`).join('')}</div><span class="note">${L().wls}</span></div>`};
-const lapPick=()=>{const c=S?S.laps:laps;return`<div class="wl"><b>${L().lapq}</b><div class="row">${[1,2].map(k=>`<button data-a="laps" data-l="${k}" aria-pressed="${c===k}">${L()['lap'+k]}</button>`).join('')}</div></div>`};
+const lapPick=()=>{const c=S?S.laps:laps;return`<div class="wl"><b>${L().lapq}</b><div class="row">${[1,2].map(k=>`<button data-a="laps" data-l="${k}" aria-pressed="${c===k}">${L()['lap'+k]}</button>`).join('')}</div><span class="note">${L().lapn}</span></div>`};
 const setup=()=>({mem:lapPick,spy:()=>spySetup(L())}[S?S.g:G]||pick2)();
 const wis=()=>S.g!=='bomb'?`<p>${L().wg} <b>${L().gn[gk(S.g)]}</b></p>`:`<p>${L().wis} <b>${L()[S.lang==='en'?'en':'lt']}</b></p>`;
 const er=()=>err?`<p class="err" role="alert">${esc(err)}</p>`:'';
