@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <script>
 // telefonas gali laikyti seną puslapio kopiją: jei yra naujesnė versija, iškart ją atidarome
-const BUILD='1225193258';
+const BUILD='1225195247';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^\d{10}$/.test(v)&&v!==BUILD&&!location.search.includes(v)&&performance.now()<6000){const n=new URLSearchParams(location.search).get('n');location.replace(location.pathname+'?v='+v+(n?'&n='+encodeURIComponent(n):'')+((location.search.match(/&g=(mem|spy|fox|all)/)||[''])[0])+location.hash)}}).catch(()=>{});
 </script>
 <style>
@@ -94,7 +94,7 @@ body[data-g=mem]{--bg:light-dark(#6fd3f2,#0b3b57);--ink:light-dark(#1a1a40,#e9f7
 body[data-g=spy]{--bg:light-dark(#cbb8ff,#3a2c78);--ink:light-dark(#1f1740,#f3eeff);--line:light-dark(#1f1740,#f3eeff);--card:light-dark(#f6f2ff,#54449c);--soft:light-dark(#ae94f5,#2a1f5c)}
 body[data-g=fox]{--bg:light-dark(#9fe3c0,#174a3a);--ink:light-dark(#12302a,#eafff4);--line:light-dark(#12302a,#eafff4);--card:light-dark(#f1fff8,#246350);--soft:light-dark(#74cfa2,#0e3429)}
 .games button[data-g=fox]{--soft:#74cfa2;background:#9fe3c0;color:#12302a}.ballot section[data-g=fox]{background:#9fe3c0;--soft:#74cfa2}
-#card .stt{font-size:21px;font-weight:700;line-height:1.25}#card.small .stt{font-size:17px}#card b.tr{color:light-dark(#14703a,#7dffb0)}#card b.li{color:light-dark(#b81f0a,#ff9a78)}.names .tf{min-height:84px;font-size:28px}
+#card .stt{font-size:24px;font-weight:700;line-height:1.25}#card.small .stt{font-size:17px}#card b.tr{color:light-dark(#14703a,#7dffb0)}#card b.li{color:light-dark(#b81f0a,#ff9a78)}.names .tf{min-height:84px;font-size:28px}
 .games button[data-g=spy]{--soft:#ae94f5;background:#cbb8ff;color:#1f1740}
 #card{min-height:min(34vh,250px);border-radius:28px;display:grid;place-content:center;gap:6px;background:var(--ink);color:var(--bg);font-weight:500;touch-action:none;-webkit-touch-callout:none;overflow-wrap:anywhere}#card b{font-size:clamp(28px,9vw,42px);line-height:1.05}#card.small{min-height:104px}#card.small b{font-size:24px}#card.open{background:var(--card);color:var(--ink)}
 .names{display:grid;gap:8px}.names.two{grid-template-columns:1fr 1fr}.names button{min-height:56px;font-size:19px;overflow-wrap:anywhere;padding:8px}.names button.yes:disabled{opacity:1}@media(max-width:350px){#top{gap:5px}#top b{font-size:14px}}.row.five{gap:6px}.row.five>*{padding:4px}.row.wrap{flex-wrap:wrap}.row.wrap>*{flex:1 1 40%;padding:8px}.row small{display:block;font-weight:500;font-size:15px}
@@ -115,7 +115,7 @@ label{text-align:left;font-weight:700;font-size:16px}
 .note{font-size:15px}.err{background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;font-weight:700;font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0;margin:0;list-style:none}
 .chips li{border:2px solid var(--line);border-radius:99px;padding:3px 12px;font-size:15px;font-weight:700;max-width:100%;overflow-wrap:anywhere}
-.chips li.on{background:var(--ink);color:var(--bg)}.chips li.off{opacity:.45;text-decoration:line-through}
+.chips li.zz{opacity:.6;border-style:dashed}.chips li.on{background:var(--ink);color:var(--bg)}.chips li.off{opacity:.45;text-decoration:line-through}
 .plist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .plist li{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:4px 6px 4px 16px;text-align:left;font-weight:700;min-height:48px}
 .plist span{flex:1;overflow-wrap:anywhere}.plist button{min-height:44px;min-width:44px;border:0;background:none;font-size:22px;padding:0}
@@ -2485,31 +2485,35 @@ window.claude={use:async n=>n!=='room'?null:{join(name){return new Promise((ok,n
     for(const[k,v]of seen)if(k!==m.id&&v.presence.pid===m.p.pid){if(v.b>m.b)return;seen.delete(k)}
     seen.set(m.id,{peer:m.id,sameTab:false,presence:m.p,q:m.q,b:m.b,at:Date.now()});
     if(m.hi)say();if(!o||JSON.stringify(o.presence)!==JSON.stringify(m.p))fire()};
-  const cs=(window.BOMBA_BROKERS||BROKERS).map(u=>mqtt.connect(u,{connectTimeout:8000,reconnectPeriod:1500,keepalive:15,will:{topic:top,payload:JSON.stringify({id,bye:1}),qos:0}}));
+  const cs=(window.BOMBA_BROKERS||BROKERS).map(u=>mqtt.connect(u,{connectTimeout:8000,reconnectPeriod:700,keepalive:15,will:{topic:top,payload:JSON.stringify({id,bye:1}),qos:0}}));
   // the last will may come from one server while the other still works, so the next heartbeat brings the player back
-  const beat=setInterval(()=>{say();let c=0;for(const[k,v]of seen)if(Date.now()-v.at>8000){seen.delete(k);c=1}if(c)fire()},2000);
-  const end=()=>{clearInterval(beat);for(const c of cs){if(c.connected)c.publish(top,JSON.stringify({id,bye:1}));c.end()}cb=null};
+  // savo žinutes gauname atgal kas 2 s; jei jų nėra, ryšys miręs (telefonas buvo užmigęs) – jungiamės iš naujo
+  const check=ms=>{for(const c of cs)if(c.connected&&Date.now()-c.rx>ms){c.rx=Date.now();c.stream?.destroy()}};
+  const wake=()=>{if(!document.hidden){say(1);setTimeout(()=>check(1800),1500)}};
+  document.addEventListener('visibilitychange',wake);addEventListener('online',wake);
+  const beat=setInterval(()=>{check(7000);say();let c=0;for(const[k,v]of seen)if(Date.now()-v.at>8000){seen.delete(k);c=1}if(c)fire()},2000);
+  const end=()=>{clearInterval(beat);document.removeEventListener('visibilitychange',wake);removeEventListener('online',wake);for(const c of cs){if(c.connected)c.publish(top,JSON.stringify({id,bye:1}));c.end()}cb=null};
   addEventListener('pagehide',()=>{for(const c of cs)if(c.connected)c.publish(top,JSON.stringify({id,bye:1}))});
   addEventListener('pageshow',e=>e.persisted&&say(1));
   const room={presence:async x=>{const p={...me.presence};for(const k in x)if(x[k]===null)delete p[k];else p[k]=JSON.parse(JSON.stringify(x[k]));me.presence=p;say();fire()},onPeers(f){cb=f;setTimeout(fire,0)},leave:async()=>end()};
-  for(const c of cs){c.on('message',got);c.on('error',()=>{});c.on('connect',()=>c.subscribe(base+'+',e=>{if(e)return;say(1);if(!done){done=true;ok(room)}}))}
+  for(const c of cs){c.rx=Date.now();c.on('message',(t,b)=>{c.rx=Date.now();got(t,b)});c.on('error',()=>{});c.on('connect',()=>{c.rx=Date.now();c.subscribe(base+'+',e=>{if(e)return;say(1);if(!done){done=true;ok(room)}})})}
   setTimeout(()=>{if(!done){done=true;end();no(Error('offline'))}},12000);
 })}}};
 }
 </script>
 <script>
 {
-const LINK=location.origin+location.pathname+'?v='+BUILD;
+const LINK=location.origin+location.pathname;
 const $=i=>document.getElementById(i),app=$('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rnd=(a,b)=>a+Math.random()*(b-a),any=a=>a[Math.floor(Math.random()*a.length)];
 const mem={get(k){try{return JSON.parse(localStorage.getItem('bomba.'+k))}catch{return null}},set(k,v){try{v==null?localStorage.removeItem('bomba.'+k):localStorage.setItem('bomba.'+k,JSON.stringify(v))}catch{}}};
 
 const T={
-lt:{moreq:'Pakviesti daugiau žaidėjų',appq:'Pasidalinti programėle su draugais',appn:'Kiekvienas gali atsidaryti, sukurti savo kambarį ir kviesti savo žaidėjus. Registruotis nereikia.',appm:'Vakarėlio žaidimai telefone! Atsidaryk, susikurk kambarį ir kviesk draugus:',rdh:'Paskaityk taisykles',rdb:'SUPRATAU, GALIM ŽAISTI',rdy:'Pasiruošę',rdw:'Dar skaito taisykles:',rdall:'Visi pasiruošę!',rdf:'Pradėti nelaukiant',rdme:'Patvirtinta! Laukiam kitų.',rdgo:'Visi pasiruošę! Laukiam, kol adminas pradės.',rds:'skaito',lpq:'Kiek ratų apeis bomba?',lpn:(n,a,b)=>`Žaidėjų: ${n}. Bomba sprogs netikėtai, nuo ${a} iki ${b}.`,nowh:'Dabar',here:'Esate čia',allr:'Visos taisyklės',pzy:'Žaidimas sustabdytas visiems. Skaityk ramiai.',pzgo:'SUPRATAU, ŽAIDŽIAM',pzt:'PAUZĖ',pzr:'Taisykles skaito',pzm:'Ir aš noriu pasitikslinti',pzc:'TĘSTI NELAUKIANT',sf:'Pasakotojas pasakoja istoriją. Ar ji tikra? Klausinėk ir pagauk melagį!',msgf:'kviečia žaisti „Tiesa ar blefas?“!',
-rf:['Pasakotojas slapta gauna istorijos pradžią ir nurodymą: sakyti tiesą ar meluoti.','Jis garsiai papasakoja trumpą istoriją, 2–4 sakinius. Jei pradžia netinka, kartą per raundą gali ją pakeisti.','Kol eina laikas, kiti klausinėja smulkmenų ir stebi, ar pasakotojas nesutrinka.','Tada visi detektyvai slapta balsuoja: tiesa ar melas. Atspėję gauna po tašką.','Apgavęs daugiau nei pusę balsavusių, pasakotojas gauna 2 taškus.','Atspėjo visi – bausmė pasakotojui. Suklydo vienas – bausmė jam. Suklydo keli – jie varžosi išlikimo turnyre.','Bausmė – skaičius nuo 1 iki 26. Kiti balsuoja: atliko (−1 taškas, lieka) ar neatliko (iškrenta).','Kai lieka 2 žaidėjai, laimi turintis daugiau taškų.'],
-stq:'Apie ką istorijos?',stn:{me:'Asmeninės',trip:'Kelionės',day:'Kasdienybė',all:'Visos kartu'},secq:'Kiek laiko klausinėti?',truth:'TIESA',lie:'MELAS',sayT:'SAKYK TIESĄ',sayL:'MELUOK',
-youtell:'Tu – pasakotojas!',tellh:'Slapta pažiūrėk kortelę, sugalvok istoriją ir pradėk.',tellgo:'PRADĖTI PASAKOJIMĄ',swp:'PAKEISTI PRADŽIĄ',swn:'Pakeisti gali tik kartą.',swd:'Pradžia jau pakeista.',tells:'Pasakoja',prep:'Ruoškis klausinėti!',lis:'Klausykis atidžiai. Netrukus galėsi klausinėti.',
+lt:{backb:'GRĮŽTI Į KAMBARĮ',backn:'Tęsi ten, kur baigei.',moreq:'Pakviesti daugiau žaidėjų',appq:'Pasidalinti programėle su draugais',appn:'Kiekvienas gali atsidaryti, sukurti savo kambarį ir kviesti savo žaidėjus. Registruotis nereikia.',appm:'Vakarėlio žaidimai telefone! Atsidaryk, susikurk kambarį ir kviesk draugus:',rdh:'Paskaityk taisykles',rdb:'SUPRATAU, GALIM ŽAISTI',rdy:'Pasiruošę',rdw:'Dar skaito taisykles:',rdall:'Visi pasiruošę!',rdf:'Pradėti nelaukiant',rdme:'Patvirtinta! Laukiam kitų.',rdgo:'Visi pasiruošę! Laukiam, kol adminas pradės.',rds:'skaito',lpq:'Kiek ratų apeis bomba?',lpn:(n,a,b)=>`Žaidėjų: ${n}. Bomba sprogs netikėtai, nuo ${a} iki ${b}.`,nowh:'Dabar',here:'Esate čia',allr:'Visos taisyklės',pzy:'Žaidimas sustabdytas visiems. Skaityk ramiai.',pzgo:'SUPRATAU, ŽAIDŽIAM',pzt:'PAUZĖ',pzr:'Taisykles skaito',pzm:'Ir aš noriu pasitikslinti',pzc:'TĘSTI NELAUKIANT',sf:'Pasakotojas pasakoja istoriją. Ar ji tikra? Klausinėk ir pagauk melagį!',msgf:'kviečia žaisti „Tiesa ar blefas?“!',
+rf:['Pasakotojas slapta gauna istorijos pradžią ir pats pasirenka, ar sakys tiesą, ar meluos. Pasirinkimą įrašo savo telefone.','Jis garsiai papasakoja trumpą istoriją, 2–4 sakinius. Jei pradžia netinka, kartą per raundą gali ją pakeisti.','Kol eina laikas, kiti klausinėja smulkmenų ir stebi, ar pasakotojas nesutrinka.','Tada visi detektyvai slapta balsuoja: tiesa ar melas. Atspėję gauna po tašką.','Apgavęs daugiau nei pusę balsavusių, pasakotojas gauna 2 taškus.','Atspėjo visi – bausmė pasakotojui. Suklydo vienas – bausmė jam. Suklydo keli – jie varžosi išlikimo turnyre.','Bausmė – skaičius nuo 1 iki 26. Kiti balsuoja: atliko (−1 taškas, lieka) ar neatliko (iškrenta).','Kai lieka 2 žaidėjai, laimi turintis daugiau taškų.'],
+stq:'Apie ką istorijos?',stn:{me:'Asmeninės',trip:'Kelionės',day:'Kasdienybė',all:'Visos kartu'},secq:'Kiek laiko klausinėti?',truth:'TIESA',lie:'MELAS',sayT:'TU SAKAI TIESĄ',sayL:'TU MELUOJI',tlq:'Ką darysi? Pasirink slapta:',tlT:'SAKYSIU TIESĄ',tlL:'MELUOSIU',tld:'Pasirinkimas įrašytas slaptai. Kiti jį pamatys tik po balsavimo.',tlx:'Pakeisti pasirinkimą',
+youtell:'Tu – pasakotojas!',tellh:'Slapta paskaityk kortelę – joje tavo istorijos pradžia.',tellgo:'PRADĖTI PASAKOJIMĄ',swp:'PAKEISTI PRADŽIĄ',swn:'Pakeisti gali tik kartą.',swd:'Pradžia jau pakeista.',tells:'Pasakoja',prep:'Ruoškis klausinėti!',lis:'Klausykis atidžiai. Netrukus galėsi klausinėti.',
 telln:'Pasakok garsiai!',telln2:'Pradėk kortelės sakiniu ir papasakok 2–4 sakinius.',telld:'BAIGIAU, KLAUSKIT!',gr1:'Atsakinėk į klausimus!',gr2:'Nesutrik ir neišsiduok.',gr3:'Klausinėk',gr4:'Klausk smulkmenų: kada, kur, kas buvo šalia?',
 jq:'Ar # sakė tiesą?',jme:'Detektyvai balsuoja…',jme2:'Išlaikyk rimtą veidą!',itwas:'Istorija buvo',bon:'apgavo daugiau nei pusę: +2 taškai!',spies:'Šnipai buvo',spy:'Šnipas buvo',ss:'Visi žino slaptą vietą, tik šnipas – ne. Išsiaiškinkite, kas jis.',only:'Šiam žaidimui kiekvienam reikia savo telefono ir bent 3 žaidėjų.',min3:'Reikia bent 3 žaidėjų.',msgs:'kviečia žaisti „Slaptąjį šnipą“!',
 rs:['Kiekvienas slapta pasižiūri savo kortelę. Visi mato tą pačią vietą, o šnipas – tik kad jis šnipas.','Klausinėkite vieni kitų apie tą vietą. Atsakymai turi būti ne per aiškūs, kad šnipas neatspėtų, ir ne per keisti, kad neįtartų tavęs.','Atsakęs paspausk „ATSAKIAU“ ir parink, kas klaus toliau.','Bet kada galima pradėti slaptą balsavimą. Pataikę į šnipą gauna po tašką, o šnipas – bausmę.','Balsai lygūs arba apkaltintas nekaltas – šnipas laimi tašką, o suklydę varžosi išlikimo turnyre.','Šnipas bet kada gali spėti vietą. Atspėjo – laimi jis, suklydo – gauna bausmę.','Bausmė – skaičius nuo 1 iki 26. Kiti balsuoja: atliko (−1 taškas, lieka) ar neatliko (iškrenta).','Kai lieka 2 žaidėjai, laimi turintis daugiau taškų.'],
@@ -2526,15 +2530,15 @@ guess:'Spėja',youg:'Tavo eilė spėti!',what:n=>`Kaip šį sakinį pabaigė ${n
 winner:'Laimėjo',winners:'Lygiosios! Laimėjo',elim:'iškrito',newg:'NAUJAS ŽAIDIMAS',other:'Grįžti į kambarį',waitn:'Adminas gali pradėti naują žaidimą.',ares:'Baigti ir rodyti rezultatus',aress:'Laimi daugiausia taškų turintis žaidėjas.',t:'Bomba',sub:'Pasakyk žodį, spausk TOLIAU ir melskis, kad nesprogtų pas tave.',one:'Žaisti vienu telefonu',many:'Kiekvienas su savo telefonu',rules:'Taisyklės',
 r:['Greičiausias pradeda ir gauna pirmą žodį.','Kitas žaidėjas sako žodį, kuris prasideda paskutine ankstesnio žodžio raide. Jei raidė sunki (ė, y, ū…), galima imti priešpaskutinę.','Pasakei – spausk TOLIAU, eilė pereina kitam.','Bomba sprogsta slaptu metu. Kuo daugiau žaidėjų, tuo ilgiau ji tiksi. Vienam ėjimui skirta 3–6 sekundės, o kiek ratų ji apeis, pasirenka adminas.','Pas ką sprogo, tas renkasi skaičių nuo 1 iki 26 ir atlieka užduotį.'],
 who:'Kas žaidžia?',order:'Susėskite ratu ir surašykite vardus ta pačia tvarka.',name:'Vardas',add:'Pridėti',mix:'Sumaišyti eilę',start:'PRADĖTI',min:'Reikia bent 2 žaidėjų.',dup:'Toks vardas jau yra.',full:'Daugiausia 20 žaidėjų.',
-your:'Tavo vardas',create:'Sukurti kambarį',code:'Kambario kodas',join:'Prisijungti',joinb:'PRISIJUNGTI',inv:'Tave pakvietė į kambarį',calls:'Tave kviečia žaisti',msg2:'kviečia žaisti „Bombą“!',own:'Kurti savo kambarį',or:'arba prisijunk prie esamo',back:'Atgal',room:'Kambarys',copy:'Kopijuoti nuorodą',copied:'Nukopijuota',tell:'Nuskenuok telefono kamera arba įvesk kodą.',wa:'Siųsti per WhatsApp',share:'Dalintis kitur…',msg:'Kambario kodas:',cnt:'Žaidėjai:',wait:'Laukiam, kol adminas pradės.',wlq:'Kokia kalba bus žodžiai?',wls:'Galioja visiems žaidėjams. Meniu kalbą kiekvienas keičia sau viršuje.',lt:'Lietuvių',en:'Anglų',wis:'Žodžių kalba:',newr:'Naujas kambarys (pradėti iš naujo)',conn:'Jungiamasi…',
+your:'Tavo vardas',create:'Sukurti kambarį',code:'Kambario kodas',join:'Prisijungti',joinb:'PRISIJUNGTI',inv:'Tave pakvietė į kambarį',calls:'Tave kviečia žaisti',msg2:'kviečia žaisti „Bombą“!',own:'Kurti savo kambarį',or:'arba prisijunk prie esamo',back:'Atgal',room:'Kambarys',copy:'Kopijuoti nuorodą',copied:'Nukopijuota',tell:'Nuskenuok telefono kamera arba įvesk kodą. Ši nuoroda visada ta pati.',wa:'Siųsti per WhatsApp',share:'Dalintis kitur…',msg:'Kambario kodas:',cnt:'Žaidėjai:',wait:'Laukiam, kol adminas pradės.',wlq:'Kokia kalba bus žodžiai?',wls:'Galioja visiems žaidėjams. Meniu kalbą kiekvienas keičia sau viršuje.',lt:'Lietuvių',en:'Anglų',wis:'Žodžių kalba:',newr:'Uždaryti kambarį ir pradėti iš naujo',conn:'Jungiamasi…',
 nr:'Nepavyko prisijungti prie ryšio serverio. Patikrink internetą ir bandyk dar kartą.',nohost:'Kambarys nerastas arba adminas atsijungęs.',lost:'Adminas atsijungė. Laukiam, kol grįš.',needname:'Įrašyk vardą.',needcode:'Kodas – 4 raidės.',gone:'Adminas tave pašalino iš kambario.',
 get:'Pasiruošk… Gaudyk burbuliuką!',padwait:'Pirštai ant savo vardo… palaukit',padnow:'SPAUSK!',got:'Pagauta! Laukiam kitų…',early:'per anksti',
 begins:'Pradeda',first:'Pirmas žodis',then:'Kitas žodis iš raidės',orl:'arba',light:'UŽDEGTI',turn:'Eilė',you:'Tavo eilė!',next:'TOLIAU',soon:'Kitas:',boom:'BUM!',at:'Sprogo pas',
-choose:'rinkis užduotį',choosing:'renkasi užduotį…',left:'Liko užduočių:',task:'užduotis',time:'PALEISTI LAIKMATĮ',re:'Paleisti dar kartą',ready:'Pasiruošk! Laiką paleis',will:'Laiką paleis',notyou:'Laikmatį spaudžia ne tas, kas atlieka užduotį.',done:'Laikas!',again:'NAUJAS RATAS',waita:'Kai atliks, adminas pradės naują ratą.',skip:'Perduoti kitam',skipt:'Praleisti užduotį',quit:'Baigti',aq:'Baigti žaidimą?',al:'Baigti, žaidėjai lieka',als:'Visi grįžta į kambarį. Iš naujo skenuoti nereikia.',an:'Uždaryti kambarį',ans:'Visi išmetami. Kviesi iš naujo su nauju QR kodu.',ac:'Tęsti',ae:'Baigti žaidimą',ag:'Išeiti iš žaidimo',ended:'Adminas uždarė kambarį. Nuskenuok naują QR kodą.',on:'Garsas: yra',off:'Garsas: nėra',rm:'Pašalinti',blown:'sprogimai'},
-en:{moreq:'Invite more players',appq:'Share the app with friends',appn:'Anyone can open it, create their own room and invite their own players. No sign-up needed.',appm:'Party games on your phone! Open it, create a room and invite friends:',rdh:'Read the rules',rdb:'GOT IT, LET’S PLAY',rdy:'Ready',rdw:'Still reading the rules:',rdall:'Everyone is ready!',rdf:'Start without waiting',rdme:'Confirmed! Waiting for the others.',rdgo:'Everyone is ready! Waiting for the host to start.',rds:'reading',lpq:'How many times round before it blows?',lpn:(n,a,b)=>`Players: ${n}. The bomb goes off unexpectedly, between ${a} and ${b}.`,nowh:'Right now',here:'You are here',allr:'All the rules',pzy:'The game is paused for everyone. Take your time.',pzgo:'GOT IT, LET’S PLAY',pzt:'PAUSED',pzr:'Reading the rules',pzm:'I want to check too',pzc:'CONTINUE WITHOUT WAITING',sf:'The storyteller tells a story. Is it true? Ask questions and catch the liar!',msgf:'invites you to play Truth or bluff!',
-rf:['The storyteller secretly gets the start of a story and an instruction: tell the truth or lie.','They tell a short story out loud, 2–4 sentences. If the start doesn’t suit them, they can change it once per round.','While the clock runs, the others ask for details and watch for slips.','Then every detective votes in secret: truth or lie. Correct guesses get a point.','If more than half of the voters were fooled, the storyteller gets 2 points.','Everyone right – the storyteller gets the penalty. One wrong – the penalty is theirs. Several wrong – they play a survival quiz.','The penalty is a number from 1 to 26. The others vote: done (−1 point, stays) or not done (out).','When 2 players are left, the one with more points wins.'],
-stq:'What are the stories about?',stn:{me:'Personal',trip:'Travel',day:'Everyday life',all:'All together'},secq:'How long to ask questions?',truth:'TRUTH',lie:'LIE',sayT:'TELL THE TRUTH',sayL:'LIE',
-youtell:'You’re the storyteller!',tellh:'Look at your card in secret, think of a story and begin.',tellgo:'START THE STORY',swp:'CHANGE THE START',swn:'You can change it only once.',swd:'The start has already been changed.',tells:'Storyteller',prep:'Get ready to ask questions!',lis:'Listen carefully. You can ask questions soon.',
+choose:'rinkis užduotį',choosing:'renkasi užduotį…',left:'Liko užduočių:',task:'užduotis',time:'PALEISTI LAIKMATĮ',re:'Paleisti dar kartą',ready:'Pasiruošk! Laiką paleis',will:'Laiką paleis',notyou:'Laikmatį spaudžia ne tas, kas atlieka užduotį.',done:'Laikas!',again:'NAUJAS RATAS',waita:'Kai atliks, adminas pradės naują ratą.',skip:'Perduoti kitam',skipt:'Praleisti užduotį',quit:'Baigti',aq:'Baigti žaidimą?',al:'Baigti, žaidėjai lieka',als:'Visi grįžta į kambarį. Iš naujo skenuoti nereikia.',an:'Uždaryti kambarį',ans:'Visi išeina. Vėliau prisijungti galima ta pačia nuoroda.',ac:'Tęsti',ae:'Baigti žaidimą',ag:'Išeiti iš žaidimo',ended:'Adminas uždarė kambarį. Kai vėl atidarys, prisijungsi ta pačia nuoroda.',on:'Garsas: yra',off:'Garsas: nėra',rm:'Pašalinti',blown:'sprogimai'},
+en:{backb:'RETURN TO ROOM',backn:'Continue where you left off.',moreq:'Invite more players',appq:'Share the app with friends',appn:'Anyone can open it, create their own room and invite their own players. No sign-up needed.',appm:'Party games on your phone! Open it, create a room and invite friends:',rdh:'Read the rules',rdb:'GOT IT, LET’S PLAY',rdy:'Ready',rdw:'Still reading the rules:',rdall:'Everyone is ready!',rdf:'Start without waiting',rdme:'Confirmed! Waiting for the others.',rdgo:'Everyone is ready! Waiting for the host to start.',rds:'reading',lpq:'How many times round before it blows?',lpn:(n,a,b)=>`Players: ${n}. The bomb goes off unexpectedly, between ${a} and ${b}.`,nowh:'Right now',here:'You are here',allr:'All the rules',pzy:'The game is paused for everyone. Take your time.',pzgo:'GOT IT, LET’S PLAY',pzt:'PAUSED',pzr:'Reading the rules',pzm:'I want to check too',pzc:'CONTINUE WITHOUT WAITING',sf:'The storyteller tells a story. Is it true? Ask questions and catch the liar!',msgf:'invites you to play Truth or bluff!',
+rf:['The storyteller secretly gets the start of a story and chooses whether to tell the truth or lie. The choice is saved on their phone.','They tell a short story out loud, 2–4 sentences. If the start doesn’t suit them, they can change it once per round.','While the clock runs, the others ask for details and watch for slips.','Then every detective votes in secret: truth or lie. Correct guesses get a point.','If more than half of the voters were fooled, the storyteller gets 2 points.','Everyone right – the storyteller gets the penalty. One wrong – the penalty is theirs. Several wrong – they play a survival quiz.','The penalty is a number from 1 to 26. The others vote: done (−1 point, stays) or not done (out).','When 2 players are left, the one with more points wins.'],
+stq:'What are the stories about?',stn:{me:'Personal',trip:'Travel',day:'Everyday life',all:'All together'},secq:'How long to ask questions?',truth:'TRUTH',lie:'LIE',sayT:'YOU’RE TELLING THE TRUTH',sayL:'YOU’RE LYING',tlq:'What will you do? Choose in secret:',tlT:'I’LL TELL THE TRUTH',tlL:'I’LL LIE',tld:'Your choice is saved in secret. The others see it only after the vote.',tlx:'Change my choice',
+youtell:'You’re the storyteller!',tellh:'Read the card in secret – it has the start of your story.',tellgo:'START THE STORY',swp:'CHANGE THE START',swn:'You can change it only once.',swd:'The start has already been changed.',tells:'Storyteller',prep:'Get ready to ask questions!',lis:'Listen carefully. You can ask questions soon.',
 telln:'Tell it out loud!',telln2:'Begin with the sentence on your card and tell 2–4 sentences.',telld:'I’M DONE, ASK ME!',gr1:'Answer the questions!',gr2:'Keep calm and don’t give yourself away.',gr3:'Question',gr4:'Ask for details: when, where, who was there?',
 jq:'Was # telling the truth?',jme:'The detectives are voting…',jme2:'Keep a straight face!',itwas:'The story was',bon:'fooled more than half: +2 points!',spies:'The spies were',spy:'The spy was',ss:'Everyone knows the secret place except the spy. Find out who it is.',only:'Everyone needs their own phone for this game, with at least 3 players.',min3:'You need at least 3 players.',msgs:'invites you to play Secret spy!',
 rs:['Everyone secretly looks at their card. All see the same place; the spy only sees that they are the spy.','Ask each other questions about the place. Answers shouldn’t be too clear, or the spy will guess, nor too odd, or you’ll look suspicious.','After answering, press “I’VE ANSWERED” and choose who asks next.','A secret vote can be started at any time. Those who vote for the spy get a point and the spy gets a penalty.','A tie or an innocent accused: the spy wins a point and those who were wrong play a survival quiz.','The spy can guess the place at any time. Right – the spy wins; wrong – the spy gets a penalty.','The penalty is a number from 1 to 26. The others vote: done (−1 point, stays) or not done (out).','When 2 players are left, the one with more points wins.'],
@@ -2551,11 +2555,11 @@ guess:'Guessing',youg:'Your turn to guess!',what:n=>`How did ${n} finish this se
 winner:'Winner',winners:'It’s a tie! Winners',elim:'out',newg:'NEW GAME',other:'Back to the room',waitn:'The host can start a new game.',ares:'End and show results',aress:'The player with the most points wins.',t:'Bomb',sub:'Say a word, hit NEXT and pray it doesn’t blow up on you.',one:'Play on one phone',many:'Everyone on their own phone',rules:'Rules',
 r:['The fastest player starts and gets the first word.','The next player says a word that begins with the last letter of the previous one. If the letter is hard, take the one before it.','Said it? Hit NEXT and the turn moves on.','The bomb goes off at a secret moment. The more players, the longer it ticks. Each turn is worth 3–6 seconds, and the host chooses how many times it goes round.','Whoever is holding it picks a number from 1 to 26 and does the task.'],
 who:'Who’s playing?',order:'Sit in a circle and enter names in the same order.',name:'Name',add:'Add',mix:'Shuffle order',start:'START',min:'You need at least 2 players.',dup:'That name is taken.',full:'20 players at most.',
-your:'Your name',create:'Create a room',code:'Room code',join:'Join',joinb:'JOIN',inv:'You’re invited to room',calls:'You’re invited to play by',msg2:'invites you to play Bomb!',own:'Create my own room',or:'or join an existing one',back:'Back',room:'Room',copy:'Copy link',copied:'Copied',tell:'Scan with a phone camera or enter the code.',wa:'Send via WhatsApp',share:'Share elsewhere…',msg:'Room code:',cnt:'Players:',wait:'Waiting for the host to start.',wlq:'Which language are the words in?',wls:'Applies to every player. Everyone picks their own menu language at the top.',lt:'Lithuanian',en:'English',wis:'Words in:',newr:'New room (start over)',conn:'Connecting…',
+your:'Your name',create:'Create a room',code:'Room code',join:'Join',joinb:'JOIN',inv:'You’re invited to room',calls:'You’re invited to play by',msg2:'invites you to play Bomb!',own:'Create my own room',or:'or join an existing one',back:'Back',room:'Room',copy:'Copy link',copied:'Copied',tell:'Scan with a phone camera or enter the code. This link always stays the same.',wa:'Send via WhatsApp',share:'Share elsewhere…',msg:'Room code:',cnt:'Players:',wait:'Waiting for the host to start.',wlq:'Which language are the words in?',wls:'Applies to every player. Everyone picks their own menu language at the top.',lt:'Lithuanian',en:'English',wis:'Words in:',newr:'Close the room and start over',conn:'Connecting…',
 nr:'Could not reach the connection server. Check your internet and try again.',nohost:'Room not found, or the host is offline.',lost:'The host dropped out. Waiting for them to return.',needname:'Enter a name.',needcode:'The code is 4 letters.',gone:'The host removed you from the room.',
 get:'Get ready… Catch the bubble!',padwait:'Fingers over your name… wait',padnow:'TAP!',got:'Got it! Waiting for the others…',early:'too early',
 begins:'Starting',first:'First word',then:'Next letter',orl:'or',light:'LIGHT IT',turn:'Turn',you:'Your turn!',next:'NEXT',soon:'Up next:',boom:'BOOM!',at:'It blew up on',
-choose:'pick a task',choosing:'is picking a task…',left:'Tasks left:',task:'task',time:'START THE TIMER',re:'Start again',ready:'Get ready! Timekeeper:',will:'Timekeeper:',notyou:'Someone other than the player doing the task presses this.',done:'Time’s up!',again:'NEW ROUND',waita:'When it’s done, the host starts a new round.',skip:'Pass to next player',skipt:'Skip the task',quit:'End',aq:'End the game?',al:'End, keep the players',als:'Everyone returns to the room. No need to scan again.',an:'Close the room',ans:'Everyone is removed. You invite them again with a new QR code.',ac:'Continue',ae:'End the game',ag:'Leave the game',ended:'The host closed the room. Scan the new QR code.',on:'Sound: on',off:'Sound: off',rm:'Remove',blown:'explosions'}};
+choose:'pick a task',choosing:'is picking a task…',left:'Tasks left:',task:'task',time:'START THE TIMER',re:'Start again',ready:'Get ready! Timekeeper:',will:'Timekeeper:',notyou:'Someone other than the player doing the task presses this.',done:'Time’s up!',again:'NEW ROUND',waita:'When it’s done, the host starts a new round.',skip:'Pass to next player',skipt:'Skip the task',quit:'End',aq:'End the game?',al:'End, keep the players',als:'Everyone returns to the room. No need to scan again.',an:'Close the room',ans:'Everyone leaves. They can join later with the same link.',ac:'Continue',ae:'End the game',ag:'Leave the game',ended:'The host closed the room. When it reopens, you can join with the same link.',on:'Sound: on',off:'Sound: off',rm:'Remove',blown:'explosions'}};
 
 const W={lt:'namas obuolys katinas saulė upė medis duona stalas kava knyga ežeras miškas varlė lietus žuvis sniegas pica gitara raktas lempa vanduo debesis pienas mokykla automobilis sūris laikrodis žvaigždė bulvė dviratis traukinys paplūdimys arbata šokoladas kėdė langas draugas vasara meška kepurė telefonas uogienė tiltas pilis lėktuvas morka ugnis kalnas mėnulis pyragas svogūnas žiema teatras muilas robotas kengūra paltas agurkas vėjas dovana'.split(' '),
 en:'apple river candle monkey garden window pizza rocket guitar island blanket tiger bridge orange pencil castle button dragon rabbit planet winter doctor cheese mirror carpet lemon school turtle engine basket summer pepper wallet camera jungle forest honey market pirate violin spoon elephant kitchen pillow train umbrella sandwich ladder penguin tomato ocean hammer ticket balloon robot chicken present mountain biscuit teapot'.split(' ')};
@@ -2608,7 +2612,7 @@ const blank=()=>({bomb:0,settle:0,limit:0,boom:0,since:0,taps:{},seen:[]});
 // laikmatį paleidžia adminas; jei užduotį atlieka pats adminas – kitas žaidėjas iš eilės
 function keeper(){const i=S.pl.findIndex(p=>p.id===S.h);return S.pl[i<0||i===S.act?step(S.act):i]||{}}
 function startTimer(){const k=TK()[S.task];if(!k||!k[0]||S.tm&&Date.now()<S.tm.e)return;S.tm={n:(S.tm?.n||0)+1,e:Date.now()+k[0]*1000};commit()}
-const save=()=>{mem.set('game',S&&(host||local)?{S,H,code,local,kicked,at:Date.now()}:S&&R?{code,guest:1,at:Date.now()}:null)};
+const save=()=>{mem.set('game',S&&(host||local)?{S,H,code,local,kicked,at:Date.now()}:R&&!host?{code,guest:1,at:Date.now()}:null)};
 function commit(){save();if(R&&host)R.presence({s:S}).catch(()=>{});draw()}
 const cur=()=>S?.pl[S.act]||{};
 function step(from){for(let i=1;i<=S.pl.length;i++){const k=(from+i)%S.pl.length;if(!S.pl[k].off)return k}return from}
@@ -2632,14 +2636,16 @@ function intent(id,m){
   else if(S.ph==='pick'&&mine&&Array.isArray(m.p)&&m.p[0]===S.round&&TK()[m.p[1]]&&!S.used.includes(m.p[1])){S.task=m.p[1];S.used.push(S.task);S.tm=null;S.ph='task';if(tour()){S.turn++;S.tvd=[];S.tie=0;H.tv={}}commit()}
   else if(S.ph==='task'&&id===keeper().id&&Array.isArray(m.m)&&m.m[0]===S.round&&m.m[1]===(S.tm?.n||0)+1)startTimer();
 }
+function awakeFix(from){if(paused())return;H.pzAt=from;thaw();if(S.tm&&CLK())S.tm={...S.tm,n:S.tm.n+1};commit()}
 function tick(){
   if(R&&!host){const h=hostPeer();if(h)lostAt=0;else if(!lostAt)lostAt=Date.now();const k=S?(lostAt&&Date.now()-lostAt>4000):(joinT&&Date.now()-joinT>8000);if(k!==tick.k){tick.k=k;draw()}return}
   if(!S||!H)return;
-  const now=Date.now();
+  const now=Date.now(),was=tick.t;tick.t=now;
+  if(was&&now-was>2500){gone={};awakeFix(was)}
   if(R){roster(now);
-    for(const p of peers)if(!p.sameTab&&S.pl.some(x=>x.id===p.presence.pid)){const h=p.presence.hp,id=p.presence.pid,ok=Array.isArray(h);if(ok)(H.hpl||={})[id]=h[0];setPz(id,ok&&h[1]===1&&h[0]!==H.hpx?.[id])}
+    for(const p of peers)if(!p.sameTab&&S.pl.some(x=>x.id===whoIs(p))){const h=p.presence.hp,id=whoIs(p),ok=Array.isArray(h);if(ok)(H.hpl||={})[id]=h[0];setPz(id,ok&&h[1]===1&&h[0]!==H.hpx?.[id])}
     if(paused())for(const id of[...S.pz])if(id!==pid()&&(at(id)<0||S.pl[at(id)].off))setPz(id,0);
-    if(!paused())for(const p of peers)if(!p.sameTab)intent(p.presence.pid,p.presence)}
+    if(!paused())for(const p of peers)if(!p.sameTab)intent(whoIs(p),p.presence)}
   if(paused())return;
   if(S.ph==='react'){
     if(H.settle&&now>=H.settle){const w=Object.entries(H.taps).sort((a,b)=>a[1]-b[1])[0][0];starter(Math.max(0,S.pl.findIndex(p=>p.id===w)))}
@@ -2652,13 +2658,22 @@ function tick(){
   if(S.g==='fox')foxTick(now);if(tour())spyTick(now);
   if(S.ph==='boom'&&now>=H.boom){S.ph='pick';commit()}
 }
+const whoIs=p=>{const r=String(p.presence.pid||'').slice(0,12);return S.al?.[r]||r};
+let lastJ={},pend={},myJ='';
 function roster(now){
-  let ch=false;const here={};
-  for(const p of peers){const q=p.presence;if(typeof q.pid==='string'&&typeof q.n==='string'&&q.n.trim())here[q.pid]=q.n.trim().slice(0,16)}
-  here[uid]=myName;
+  let ch=false;const here={},key={};
+  for(const p of peers){const q=p.presence;if(p.sameTab||typeof q.pid!=='string'||typeof q.n!=='string'||!q.n.trim())continue;
+    const real=q.pid.slice(0,12),n=q.n.trim().slice(0,16);let id=whoIs(p);
+    if(id!==real&&!S.pl.some(x=>x.id===id)){delete S.al[real];id=real}
+    if(!S.pl.some(x=>x.id===id)){ // nepažįstamas telefonas dingusio žaidėjo vardu – tai grįžęs tas pats žmogus
+      const old=S.pl.find(x=>x.id!==S.h&&x.n.toLowerCase()===n.toLowerCase());
+      if(old){if(!peers.some(o=>o!==p&&!o.sameTab&&whoIs(o)===old.id)){(S.al||={})[real]=old.id;id=old.id;ch=true}
+        else{pend[real]??=now;if(now-pend[real]<10000)continue}}}
+    here[id]=n;key[id]=real+':'+(q.jn||'')}
+  Object.assign(lastJ,key);here[uid]=myName;
   for(const id in here){delete gone[id];const e=S.pl.find(p=>p.id===id);
     if(e){if(e.off){delete e.off;ch=true}}
-    else if(S.pl.length<20&&!kicked.includes(id)){let n=here[id],k=2;while(S.pl.some(p=>p.n===n))n=here[id].slice(0,13)+' '+k++;S.pl.push({id:id.slice(0,12),n,...(tour()&&S.ph!=='lobby'?{w:1,pt:0}:{}),...(S.g==='mem'&&['ask','pick','task','over'].includes(S.ph)?{out:1,pt:0}:{})});ch=true}}
+    else if(S.pl.length<20&&!kicked.includes(key[id])){let n=here[id],k=2;while(S.pl.some(p=>p.n===n))n=here[id].slice(0,13)+' '+k++;S.pl.push({id:id.slice(0,12),n,...(tour()&&S.ph!=='lobby'?{w:1,pt:0}:{}),...(S.g==='mem'&&['ask','pick','task','over'].includes(S.ph)?{out:1,pt:0}:{})});ch=true}}
   for(const p of [...S.pl])if(!here[p.id]&&!p.off){gone[p.id]??=now;if(now-gone[p.id]>5000){if(S.ph==='lobby'&&!S.round)S.pl=S.pl.filter(x=>x!==p);else p.off=1;ch=true}}
   if(ch)commit();
 }
@@ -2800,9 +2815,9 @@ function memSkip(){if(S.ph==='fact'){H.sp[cur().id]=S.laps+1;factNext()}else qui
 function memView(ph,t,me,c,adm){
   const EN=lang==='en'?1:0,q=esc((Q[S.q]||Q[0])[EN]),sk=adm&&c.off?`<button class="bare" data-a="mskip">${t.skip}</button>`:'';
   if(ph==='fact')return`<p class="note">${t.fact} ${esc(S.fi?.[0])} / ${esc(S.fi?.[1])}</p>`+(me?`<h2>${local?esc(c.n):t.speak}</h2><div class="task"><p class="qq">${q}</p></div><p>${t.aloud}</p><button class="go hold" data-a="said" disabled>${t.said}</button>`:`<h2>${t.talks}: ${esc(c.n)}</h2><p>${t.listen}</p>${chips()}`)+sk;
-  if(ph==='ask'){const j=judge(),can=local||j.id===uid;
-    return`<h2>${c.id===uid&&!local?t.youg:t.guess+': '+esc(c.n)}</h2><div class="task"><p>${t.what('<b>'+esc(nameOf(S.tg))+'</b>')}</p><p class="qq">${q}</p></div>`+
-    (can?`<p>${local?t.conf+': <b>'+esc(j.n)+'</b>':t.isit}</p><div class="row"><button class="yes hold" data-a="right" disabled>${t.right}</button><button class="go hold" data-a="wrong" disabled>${t.wrong}</button></div>`:`<p>${c.id===uid?t.sayit:''} ${t.conf}: <b>${esc(j.n)}</b></p>`)+chips()+sk}
+  if(ph==='ask'){const j=judge(),can=local||j.id===pid();
+    return`<h2>${c.id===pid()&&!local?t.youg:t.guess+': '+esc(c.n)}</h2><div class="task"><p>${t.what('<b>'+esc(nameOf(S.tg))+'</b>')}</p><p class="qq">${q}</p></div>`+
+    (can?`<p>${local?t.conf+': <b>'+esc(j.n)+'</b>':t.isit}</p><div class="row"><button class="yes hold" data-a="right" disabled>${t.right}</button><button class="go hold" data-a="wrong" disabled>${t.wrong}</button></div>`:`<p>${c.id===pid()?t.sayit:''} ${t.conf}: <b>${esc(j.n)}</b></p>`)+chips()+sk}
   const row=[...S.pl].sort((a,b)=>S.win.includes(b.id)-S.win.includes(a.id)||(a.out?1:0)-(b.out?1:0)||(b.pt||0)-(a.pt||0));
   return`<p>${S.win.length>1?t.winners:t.winner}</p><div class="word">${S.win.map(i=>esc(nameOf(i))).join(', ')}</div><ul class="plist">${row.map(p=>`<li class="${p.out?'dim':''}"><span>${esc(p.n)}${p.out?` <small>${t.elim}</small>`:''}</span><b>${esc(p.pt||0)}</b></li>`).join('')}</ul>`+(adm?`<button class="go" data-a="again">${t.newg}</button>${host?`<button data-a="rev">${t.rev}</button><p class="note">${t.revs}</p><button class="bare" data-a="tolobby">${t.other}</button>`:''}`:`<p>${t.waitn}</p>`)}
 
@@ -2893,7 +2908,7 @@ const K3=[
 [10,'Dirbtinis vėjas','Servetėle 10 sekundžių švelniai vėdink kaimyną iš dešinės, tarsi jis būtų karališko kraujo.','Artificial breeze','Gently fan your neighbour on the right with a napkin for 10 seconds, as if they were royalty.'],
 [0,'Slaptas agentas','Atsistok, apsidairyk lyg tikras šnipas, pritūpk prie stalo krašto ir tyliai grįžk į savo vietą.','Secret agent','Stand up, look around like a real spy, crouch by the edge of the table and quietly return to your seat.']];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const act3=()=>S.pl.filter(p=>!p.out&&!p.w),onl=a=>a.filter(p=>!p.off),pid=()=>uid.slice(0,12);
+const act3=()=>S.pl.filter(p=>!p.out&&!p.w),onl=a=>a.filter(p=>!p.off),pid=()=>S?.al?.[uid.slice(0,12)]||uid.slice(0,12);
 const hsh=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))%99991;return h},mask=id=>hsh(id+'|'+S.round+'|'+S.c0)%997;
 const spyN=n=>n<7?1:S.sp===1?1:2;
 // kortelė: 0 – šnipas, kitaip žodžio numeris + 1; null – šiame raunde nežaidžia
@@ -3065,8 +3080,8 @@ function pickStory(no){const c=ST.map((x,i)=>i).filter(i=>(S.st==='all'||ST[i][0
 function foxRound(){
   S.pl.forEach(p=>delete p.w);const a=act3();if(a.length<3)return over();
   const on=onl(a).length?onl(a):a,k=p=>H.nc[p.id]||0,lo=Math.min(...on.map(k)),p=other(on.filter(p=>k(p)===lo),S.pl[S.act]); // visi pasakoja po lygiai, eilė atsitiktinė
-  H.nc[p.id]=lo+1;S.act=S.pl.indexOf(p);S.round++;S.turn++;H.story=pickStory();H.truth=Math.random()<.5?1:0;
-  Object.assign(S,{rc:{[p.id]:(H.story*2+H.truth+mask(p.id))%997},sw:0,vd:[],tvd:[],res:null,dz:[],sv:'',vr:null,tie:0,tm:null,task:-1,ph:'tell'});H.v={};commit()}
+  H.nc[p.id]=lo+1;S.act=S.pl.indexOf(p);S.round++;S.turn++;H.story=pickStory();H.truth=null;
+  Object.assign(S,{rc:{[p.id]:(H.story*2+mask(p.id))%997},sw:0,ch:0,vd:[],tvd:[],res:null,dz:[],sv:'',vr:null,tie:0,tm:null,task:-1,ph:'tell'});H.v={};commit()}
 function grill(){S.turn++;S.tm={n:1,e:Date.now()+S.sec*1000};S.ph='grill';commit()}
 function judgeStart(){H.v={};S.vd=[];S.tm=null;S.turn++;S.ph='judge';commit()}
 const det=()=>act3().filter(p=>p.id!==cur().id);
@@ -3076,7 +3091,8 @@ function judgeEnd(){
   H.lose=vs.length?(bad.length?bad:[n.id]):[];S.res={tr:H.truth,st:H.story,v:vs,l:H.lose,b:bon?1:0};S.tm=null;S.turn++;S.ph='bres';commit()}
 function foxIntent(id,m){
   const n=S.turn,me=id===cur().id;
-  if(S.ph==='tell'&&me){if(m.bt===n){S.turn++;S.ph='story';commit()}else if(m.bw===n&&!S.sw){S.sw=1;H.story=pickStory(H.story);S.rc[id]=(H.story*2+H.truth+mask(id))%997;S.turn++;commit()}}
+  if(S.ph==='tell'&&me){if(Array.isArray(m.bc)&&m.bc[0]===n&&H.truth!==(m.bc[1]?1:0)){H.truth=m.bc[1]?1:0;S.ch=1;S.rc[id]=(H.story*2+H.truth+mask(id))%997;commit()}
+    if(m.bt===n&&S.ch){S.turn++;S.ph='story';commit()}else if(m.bw===n&&!S.sw){S.sw=1;S.ch=0;H.truth=null;H.story=pickStory(H.story);S.rc[id]=(H.story*2+mask(id))%997;S.turn++;commit()}}
   else if(S.ph==='story'&&me){if(m.bd===n)grill()}
   else if(S.ph==='judge'){if(Array.isArray(m.tf)&&m.tf[0]===n&&!(id in H.v)&&det().some(p=>p.id===id)){H.v[id]=m.tf[1]?1:0;S.vd.push(id);commit()}}
 }
@@ -3085,10 +3101,10 @@ function foxTick(now){
   else if(S.ph==='judge'){const d=onl(det());if(d.length&&d.every(p=>S.vd.includes(p.id)))judgeEnd()}
 }
 const tl=(t,v)=>v?t.truth:t.lie;
-const foxCard=(t,small)=>{const v=role();return v==null?'':`<button id="card" class="${held?'open':''} ${small?'small':''}" aria-pressed="${held}">${held?`<b class="${v&1?'tr':'li'}">${v&1?t.sayT:t.sayL}</b><span class="stt">${esc(story(v))}</span>`:`<b>${t.secret}</b><span>${t.hold}</span>`}</button>`};
+const foxCard=(t,small)=>{const v=role();return v==null?'':`<button id="card" class="${held?'open':''} ${small?'small':''}" aria-pressed="${held}">${held?`<span class="stt">${esc(story(v))}</span>${S.ch?`<b class="${v&1?'tr':'li'}">${v&1?t.sayT:t.sayL}</b>`:''}`:`<b>${t.secret}</b><span>${t.hold}</span>`}</button>`};
 function foxView(ph,t,c,adm){
   const me=c.id===pid(),inG=act3().some(p=>p.id===pid()),nm=id=>esc(nameOf(id)),wt=me||inG?'':`<p class="note">${t.watch}</p>`,g=(k,l)=>adm?`<button class="${l?'go':'bare'}" data-a="sgo">${k}</button>`:'';
-  if(ph==='tell')return me?`<h2>${t.youtell}</h2>${foxCard(t)}<p>${t.tellh}</p><button class="go" data-a="bt" ${seen===S.round?'':'disabled'}>${t.tellgo}</button>${S.sw?`<p class="note">${t.swd}</p>`:`<button data-a="bw" ${seen===S.round?'':'disabled'}>${t.swp}</button><p class="note">${t.swn}</p>`}`:`<h2>${t.tells}: ${esc(c.n)}</h2><p>${t.prep}</p>${wt}${chips()}`+(c.off?g(t.skip):'');
+  if(ph==='tell')return me?`<h2>${t.youtell}</h2>${foxCard(t)}<p>${t.tellh}</p>${S.ch&&mine.ce!==S.turn?`<div class="wl"><b>✓</b><span>${t.tld}</span><button class="bare" data-a="ce">${t.tlx}</button></div>`:`<div class="wl"><b>${t.tlq}</b><div class="row"><button data-a="bc" data-i="1" ${seen===S.round?'':'disabled'}>${t.tlT}</button><button data-a="bc" data-i="0" ${seen===S.round?'':'disabled'}>${t.tlL}</button></div></div>`}<button class="go" data-a="bt" ${seen===S.round&&S.ch&&mine.ce!==S.turn?'':'disabled'}>${t.tellgo}</button>${S.sw?`<p class="note">${t.swd}</p>`:`<button data-a="bw" ${seen===S.round?'':'disabled'}>${t.swp}</button><p class="note">${t.swn}</p>`}`:`<h2>${t.tells}: ${esc(c.n)}</h2><p>${t.prep}</p>${wt}${chips()}`+(c.off?g(t.skip):'');
   if(ph==='story')return me?`<h2>${t.telln}</h2>${foxCard(t,1)}<p>${t.telln2}</p><button class="go next" data-a="bd">${t.telld}</button>`:`<h2>${t.tells}: ${esc(c.n)}</h2><p>${t.lis}</p>${wt}${chips()}`+(c.off?g(t.nowait):'');
   if(ph==='grill'){syncTmr(S.sec);return`<div id="cnt" role="timer"></div>`+(me?`<h2>${t.gr1}</h2><p>${t.gr2}</p>${foxCard(t,1)}`:`<h2>${t.gr3}: ${esc(c.n)}</h2><p>${t.gr4}</p>${wt}`)+(adm?`<button data-a="sgo">${t.vote}</button>`:'')}
   if(ph==='judge'){const d=S.vd.includes(pid())||mine.tf===S.turn;
@@ -3119,7 +3135,7 @@ spy:{role:[0,'Palaikyk pirštą ant kortelės, kad pamatytum savo vaidmenį. Nie
  vote:[3,'Slapta pasirink, kas, tavo manymu, yra šnipas.','Slapta pasirink, kas, tavo manymu, yra šnipas.','Secretly choose who you think the spy is.','Secretly choose who you think the spy is.'],
  res:[4,'Čia balsavimo rezultatas. Pavojaus zonoje esantys žaidėjai varžysis, kad išvengtų bausmės.','Čia balsavimo rezultatas. Pavojaus zonoje esantys žaidėjai varžysis, kad išvengtų bausmės.','This is the result. Players in the danger zone will compete to avoid the penalty.','This is the result. Players in the danger zone will compete to avoid the penalty.'],
  quiz:[4,...QUIZ],qres:[4,...QUIZ],pick:[6,...PENT],task:[6,...VOTT],sum:[7,...SUMT]},
-fox:{tell:[0,'Palaikyk pirštą ant kortelės: ten istorijos pradžia ir nurodymas sakyti tiesą ar meluoti. Sugalvojęs spausk PRADĖTI PASAKOJIMĄ.','# slapta skaito kortelę ir galvoja istoriją. Tuoj ją išgirsi.','Press and hold the card: it has the start of a story and tells you to tell the truth or lie. When ready, press START THE STORY.','# is reading the card in secret and thinking of a story. You’ll hear it soon.'],
+fox:{tell:[0,'Palaikyk pirštą ant kortelės: ten istorijos pradžia. Slapta pasirink, ar sakysi tiesą, ar meluosi, ir spausk PRADĖTI PASAKOJIMĄ.','# slapta skaito kortelę ir galvoja istoriją. Tuoj ją išgirsi.','Press and hold the card: it has the start of a story. Secretly choose to tell the truth or lie, then press START THE STORY.','# is reading the card in secret and thinking of a story. You’ll hear it soon.'],
  story:[1,'Garsiai pradėk kortelės sakiniu ir papasakok 2–4 sakinius. Baigęs spausk BAIGIAU, KLAUSKIT!','Klausykis istorijos. Kol kas neklausinėk.','Begin out loud with the sentence on the card and tell 2–4 sentences. Then press I’M DONE, ASK ME!','Listen to the story. No questions yet.'],
  grill:[2,'Garsiai atsakinėk į klausimus ir neišsiduok.','Garsiai klausinėk smulkmenų, kol eina laikas: kada, kur, kas buvo šalia? # turi atsakyti.','Answer the questions out loud and don’t give yourself away.','Ask for details out loud while the clock runs: when, where, who was there? # has to answer.'],
  judge:[3,'Tu nebalsuoji. Išlaikyk rimtą veidą, kol kiti nusprendžia.','Slapta balsuok: istorija buvo TIESA ar MELAS? Atspėjęs gausi tašką.','You don’t vote. Keep a straight face while the others decide.','Vote in secret: was the story the TRUTH or a LIE? A correct guess gets a point.'],
@@ -3148,17 +3164,18 @@ async function enter(c,asHost,saved){
   const room=await Promise.race([roomP,new Promise(r=>setTimeout(r,15000,null))]);
   try{if(!room)throw 0;R=await room.join('bomba-'+c)}catch{R=null;busy=false;err=L().nr;S=null;scr='online';draw();return}
   busy=false;code=c;host=asHost;local=false;peers=[];gone={};lostAt=0;joinT=Date.now();
-  if(host){S=saved?.S||fresh([{id:uid,n:myName}]);S.h=uid;if(S.pz?.includes(pid()))S.pz=S.pz.filter(x=>x!==pid()),S.pz.length||thaw();H=saved?.H||blank();kicked=saved?.kicked||[]}else S=null;
-  R.presence({pid:uid,n:myName,r:null,g:null,t:null,p:null,m:null,f:null,j:null,d:null,k:null,nx:null,vs:null,gs:null,gp:null,v:null,a:null,tv:null,bv:null,hp:null,rk:null,bt:null,bw:null,bd:null,tf:null,s:host?S:null}).catch(()=>{});
+  if(host){S=saved?.S||fresh([{id:uid,n:myName}]);S.h=uid;H=saved?.H||blank();if(S.pz?.includes(pid())){S.pz=S.pz.filter(x=>x!==pid());if(!S.pz.length)thaw()}kicked=saved?.kicked||[];tick.t=0;if(saved?.at)awakeFix(saved.at)}else S=null;
+  myJ=Date.now().toString(36);lastJ={};pend={};mem.set('back',null);
+  R.presence({pid:uid,n:myName,jn:myJ,r:null,g:null,t:null,p:null,m:null,f:null,j:null,d:null,k:null,nx:null,vs:null,gs:null,gp:null,v:null,a:null,tv:null,bv:null,hp:null,rk:null,bt:null,bc:null,bw:null,bd:null,tf:null,s:host?S:null}).catch(()=>{});
   const mineR=R;
   R.onPeers(ch=>{if(R!==mineR)return;peers=ch.peers;if(host){tick();return}
-    const h=hostPeer();if(h&&h.presence.s!==S){S=h.presence.s;lostAt=0;save();
+    const h=hostPeer();if(h&&h.presence.s!==S&&(S||!h.presence.s.end)){S=h.presence.s;lostAt=0;save();
       if(S.end){leave();err=L().ended;scr='online';inv='';draw.code=''}
-      else if(S.kick?.includes(uid)){leave();err=L().gone;scr='online'}draw()}},()=>{if(R===mineR){leave();err=L().nr;scr='online';draw()}});
+      else if(S.kick?.includes(uid.slice(0,12)+':'+myJ)){leave();err=L().gone;scr='online';inv='';draw.code=''}draw()}},()=>{if(R===mineR){leave();err=L().nr;scr='online';draw()}});
   setHash(c,host);scr='game';save();draw();
 }
-function leave(){const r=R,was=host&&S?{...S,end:1}:null;R=null;S=H=null;host=local=false;peers=[];code='';if($('ask').open)$('ask').close();if(r){r.presence({s:was}).catch(()=>{});setTimeout(()=>r.leave().catch(()=>{}),was?500:0)}mem.set('game',null);scr='home';err='';setHash('',1)}
-function send(m,id=local?cur().id:uid){if(local||host)intent(id,m);else R?.presence(m).catch(()=>{})}
+function leave(){if(R&&!host)mem.set('back',{code,n:myName,at:Date.now()});const r=R,was=host&&S?{...S,end:1}:null;R=null;S=H=null;host=local=false;peers=[];code='';if($('ask').open)$('ask').close();if(r){r.presence({s:was}).catch(()=>{});setTimeout(()=>r.leave().catch(()=>{}),was?500:0)}mem.set('game',null);scr='home';err='';setHash('',1)}
+function send(m,id=local?cur().id:pid()){if(local||host)intent(id,m);else R?.presence(m).catch(()=>{})}
 
 // ---------- sound ----------
 let ac,noise;
@@ -3168,7 +3185,7 @@ function bang(){try{navigator.vibrate?.([400,80,250,60,500])}catch{}if(mute||!ac
   if(!noise){noise=ac.createBuffer(1,ac.sampleRate*1.6,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2}
   const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;f.type='lowpass';f.frequency.setValueAtTime(2600,ac.currentTime);f.frequency.exponentialRampToValueAtTime(90,ac.currentTime+1.3);g.gain.value=.9;s.connect(f).connect(g).connect(ac.destination);s.start();beep(70,1.1,.7,'sine')}
 let tk=0;
-(function clock(){if(S&&S.ph==='run'&&!paused()&&(local||cur().id===uid))beep(tk++%2?820:1050,.045,.22);setTimeout(clock,430)})();
+(function clock(){if(S&&S.ph==='run'&&!paused()&&(local||cur().id===pid()))beep(tk++%2?820:1050,.045,.22);setTimeout(clock,430)})();
 let lock;async function awake(){try{if(S&&(!lock||lock.released))lock=await navigator.wakeLock.request('screen')}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
 
@@ -3176,7 +3193,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
 const star=(n,a,b,s)=>{let d='';for(let i=0;i<n*2;i++){const r=i%2?b:a*(.86+.14*Math.sin(i*s)),t=Math.PI*i/n;d+=(i?'L':'M')+(r*Math.cos(t)).toFixed(1)+' '+(r*Math.sin(t)).toFixed(1)}return d+'z'};
 $('b1').setAttribute('d',star(17,99,66,2.3));$('b2').setAttribute('d',star(15,80,56,1.7));$('b3').setAttribute('d',star(13,64,47,3.1));
 const need=()=>tour()?3:2;
-const chips=()=>`<ul class="chips">${S.pl.map((p,i)=>`<li class="${i===S.act&&S.ph!=='react'?'on':''} ${p.off||p.out||p.w?'off':''}">${esc(p.n)}${S.g!=='bomb'?S.ph==='fact'||S.ph==='lobby'?'':` <b>${esc(p.pt||0)}</b>`:''}${p.x?` <span aria-label="${L().blown}">×${esc(p.x)}</span>`:''}</li>`).join('')}</ul>`;
+const chips=()=>`<ul class="chips">${S.pl.map((p,i)=>`<li class="${i===S.act&&S.ph!=='react'?'on':''} ${p.out||p.w?'off':p.off?'zz':''}">${esc(p.n)}${S.g!=='bomb'?S.ph==='fact'||S.ph==='lobby'?'':` <b>${esc(p.pt||0)}</b>`:''}${p.x?` <span aria-label="${L().blown}">×${esc(p.x)}</span>`:''}</li>`).join('')}</ul>`;
 const lpPick=()=>{const t=L(),c=S?S.lp||2:lp,n=S?nOn():names.length,[a,b]=bombT(n,c),f=x=>x<100?x+' s':Math.floor(x/60)+':'+String(x%60).padStart(2,'0')+' min';
   return`<div class="wl"><b>${t.lpq}</b><div class="row five">${[1,2,3,4,5].map(k=>`<button data-a="lp" data-l="${k}" aria-pressed="${c===k}">${k}</button>`).join('')}</div><span class="note">${t.lpn(Math.max(2,n),f(a),f(b))}</span></div>`};
 const pick2=()=>{const c=S?S.lang:wl;return lpPick()+`<div class="wl"><b>${L().wlq}</b><div class="row">${['lt','en'].map(k=>`<button data-a="wl" data-l="${k}" aria-pressed="${c===k}">${L()[k]}</button>`).join('')}</div><span class="note">${L().wls}</span></div>`};
@@ -3184,22 +3201,23 @@ const lapPick=()=>{const c=S?S.laps:laps;return`<div class="wl"><b>${L().lapq}</
 const setup=()=>({mem:lapPick,spy:()=>spySetup(L()),fox:()=>foxSetup(L())}[S?S.g:G]||pick2)();
 const wis=()=>S.g!=='bomb'?`<p>${L().wg} <b>${L().gn[gk(S.g)]}</b></p>`:`<p>${L().wis} <b>${L()[S.lang==='en'?'en':'lt']}</b></p>`;
 const er=()=>err?`<p class="err" role="alert">${esc(err)}</p>`:'';
+const backBtn=t=>{const b=mem.get('back');return b&&/^[a-z]{4}$/.test(b.code)&&Date.now()-b.at<12*36e5?`<button class="go" data-a="back">${t.backb} ${b.code.toUpperCase()}</button><p class="note">${t.backn}</p>`:''};
 const appUrl=()=>LINK.split(/[?#]/)[0],shareBox=(t,app)=>{const k=app?'app':'inv',u=app?appUrl():url(),m=app?t.appm:invText();return`<details class="inv" data-r="${k}" ${rOpen[k]?'open':''}><summary>${app?t.appq:t.moreq}</summary><div class="col"><p class="note">${app?t.appn:t.tell}</p><div id="qr" data-u="${esc(u)}"></div><div class="row"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m+'\n'+u)}">${t.wa}</a><button data-a="${app?'copyapp':'copy'}">${t.copy}</button></div></div></details>`};
 // adresas naršyklėje visada rodo į dabartinį kambarį, kad perkrovus puslapį neatsidarytų senas kvietimas
 const setHash=(c,own)=>{try{history.replaceState(null,'',location.pathname+(own?'':location.search)+(c?'#'+c:''))}catch{}};
-const boss=()=>S?.pl.find(p=>p.id===S.h)?.n||myName,url=()=>LINK+'&n='+encodeURIComponent(boss())+(S&&S.g!=='bomb'?'&g='+S.g:'')+'#'+code,invText=()=>`${boss()} ${L()[{mem:'msgm',spy:'msgs',fox:'msgf',all:'msga'}[S?.g]||'msg2']} ${L().msg} ${code.toUpperCase()}`;
-let from='',fromG='bomb';try{{const g=new URLSearchParams(location.search).get('g');fromG=g==='all'?g:gk(g)}from=(new URLSearchParams(location.search).get('n')||'').trim().slice(0,16)}catch{}
+const boss=()=>S?.pl.find(p=>p.id===S.h)?.n||myName,url=()=>LINK+'?n='+encodeURIComponent(boss())+'#'+code,invText=()=>`${boss()} ${L()[{mem:'msgm',spy:'msgs',fox:'msgf',all:'msga'}[S?.g]||'msg2']} ${L().msg} ${code.toUpperCase()}`;
+let from='',fromG='bomb';try{{const g=new URLSearchParams(location.search).get('g');fromG=GM.includes(g)?g:'all'}from=(new URLSearchParams(location.search).get('n')||'').trim().slice(0,16)}catch{}
 function qr(){const e=$('qr');if(!e||!window.qrcode)return;const q=qrcode(0,'M');q.addData(e.dataset.u||url());q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+4} ${y+4}h1v1h-1z`;
   e.innerHTML=`<svg viewBox="0 0 ${n+8} ${n+8}" role="img" aria-label="QR" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n+8}v${n+8}H0z"/><path fill="#1d0a19" d="${d}"/></svg>`}
 addEventListener('qr',qr);
 const CLK=()=>S.ph==='talk'||S.ph==='grill';
 function syncTmr(sec){const now=Date.now();if(S.tm){const key=S.ph+S.round+'.'+S.tm.n;if(tmr.key!==key){const left=S.tm.e-now;tmr={key,end:performance.now()<4000||CLK()&&left>0&&left<sec*1000-3000?now+Math.min(sec*1000,Math.max(0,left)):now+sec*1000,said:0}}}}
 function timerBox(sec,t){
-  const kp=keeper(),can=local||kp.id===uid,now=frz||Date.now();
+  const kp=keeper(),can=local||kp.id===pid(),now=frz||Date.now();
   syncTmr(sec);
   const run=S.tm&&now<tmr.end,big=`<div id="cnt" role="timer">${S.tm?'':sec+' s'}</div>`;
   if(run)return big;
-  return big+(can?`<button class="go" data-a="time">${S.tm?t.re:t.time}</button>${local&&!S.tm?`<span class="note">${t.notyou}</span>`:''}`:S.tm?'':`<p class="who">${cur().id===uid?t.ready:t.will} <b>${esc(kp.n)}</b></p>`)}
+  return big+(can?`<button class="go" data-a="time">${S.tm?t.re:t.time}</button>${local&&!S.tm?`<span class="note">${t.notyou}</span>`:''}`:S.tm?'':`<p class="who">${cur().id===pid()?t.ready:t.will} <b>${esc(kp.n)}</b></p>`)}
 function count(){const e=$('cnt');if(!e||!S?.tm)return;const q=Math.ceil((tmr.end-(frz||Date.now()))/1000);if(frz&&q<=0)return;
   if(q>0){const x=CLK()?Math.floor(q/60)+':'+String(q%60).padStart(2,'0'):String(q);if(e.textContent!==x)e.textContent=x;if(tmr.said!==q){tmr.said=q;if(!CLK()||q<11)beep(q<4?1200:700,.05,.2)}if(!frz)later(count,100)}
   else{e.textContent=L().done;if(tmr.said!=='x'){if(tmr.said){beep(880,.7,.45);try{navigator.vibrate?.(400)}catch{}}tmr.said='x';if(!CLK()){last='';draw()}}}}
@@ -3225,17 +3243,17 @@ function draw(){
   if(ph==='react'&&draw.r===S.round&&!tick.k){last=sig;return}
   last=sig;draw.r=ph==='react'?S.round:0;timers.forEach(clearTimeout);timers=[];
   document.body.dataset.p=ph==='local'||ph==='online'?'setup':ph==='boom'?'run':ph;
-  let h='';const me=local||cur().id===uid,c=S?cur():{};
+  let h='';const me=local||cur().id===pid(),c=S?cur():{};
   if(R&&!host&&tick.k&&S)h+=`<p class="err" role="alert">${t.lost}</p>`;
-  if(ph==='home')h=`<h1>${t.home}</h1>${er()}<button class="go" data-a="party">${t.party}</button><p>${t.partyn}</p><p><b>${t.orpick}</b></p><div class="games">${GM.map(g=>`<button data-a="game" data-g="${g}"><svg viewBox="0 0 300 310" aria-hidden="true">${document.querySelector({mem:'.se',spy:'.sp',fox:'.sx'}[g]||'.sb').innerHTML}</svg><b>${t.gn[g]}</b><span>${{mem:t.sm,spy:t.ss,fox:t.sf}[g]||t.sub}</span></button>`).join('')}</div>${shareBox(t,1)}`;
+  if(ph==='home')h=`<h1>${t.home}</h1>${er()}${backBtn(t)}<button class="${backBtn(t)?'':'go'}" data-a="party">${t.party}</button><p>${t.partyn}</p><p><b>${t.orpick}</b></p><div class="games">${GM.map(g=>`<button data-a="game" data-g="${g}"><svg viewBox="0 0 300 310" aria-hidden="true">${document.querySelector({mem:'.se',spy:'.sp',fox:'.sx'}[g]||'.sb').innerHTML}</svg><b>${t.gn[g]}</b><span>${{mem:t.sm,spy:t.ss,fox:t.sf}[g]||t.sub}</span></button>`).join('')}</div>${shareBox(t,1)}`;
   if(ph==='mode')h=`<h1>${t.gn[G]}</h1><p>${{mem:t.sm,spy:t.ss,fox:t.sf}[G]||t.sub}</p>${er()}<button class="go" data-a="online">${t.many}</button>${G==='spy'||G==='fox'?`<p class="note">${t.only}</p>`:`<button data-a="local">${t.one}</button>`}<details><summary>${t.rules}</summary><ol>${({mem:t.rm2,spy:t.rs,fox:t.rf}[G]||t.r).map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
   if(ph==='local')h=`<h2>${t.gn[G]}</h2><p><b>${t.who}</b></p><p>${t.order}</p>${er()}<form class="row" data-f="add"><input id="nm" maxlength="16" autocomplete="off" placeholder="${t.name}" aria-label="${t.name}"><button style="flex:0 0 auto">${t.add}</button></form><ul class="plist">${names.map((n,i)=>`<li><span>${esc(n)}</span><button data-a="del" data-i="${i}" aria-label="${t.rm} ${esc(n)}">×</button></li>`).join('')}</ul>${names.length>2&&G==='bomb'?`<button data-a="mixl">${t.mix}</button>`:''}${setup()}<button class="go" data-a="begin" ${names.length<2?'disabled':''}>${t.start}</button>${names.length<2?`<p class="note">${t.min}</p>`:''}`;
-  if(ph==='online'&&inv)h=`${from?`<p>${t.calls}</p><div class="word">${esc(from)}</div><h2>${t.gn[fromG]}</h2><p class="note">${t.room} ${esc(inv.toUpperCase())}</p>`:`<p>${t.inv}</p><div class="code">${esc(inv.toUpperCase())}</div>`}${er()}<form data-f="join" class="col"><label for="me">${t.your}</label><input id="me" maxlength="16" autocomplete="off" value="${esc(myName)}"><input type="hidden" id="cd" value="${esc(inv)}"><button class="go" ${busy?'disabled':''}>${busy?t.conn:t.joinb}</button></form><button class="bare" data-a="online">${t.own}</button>`;
-  else if(ph==='online')h=`<h2>${t.gn[G]}</h2><p>${t.many}</p>${er()}<label for="me">${t.your}</label><input id="me" maxlength="16" autocomplete="off" value="${esc(myName)}"><button class="go" data-a="create" ${busy?'disabled':''}>${busy?t.conn:t.create}</button><p>${t.or}</p><form class="row" data-f="join"><input id="cd" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="${t.code}" aria-label="${t.code}" value="${esc(draw.code||'')}"><button style="flex:0 0 auto" ${busy?'disabled':''}>${t.join}</button></form>`;
+  if(ph==='online'&&inv)h=`${from?`<p>${t.calls}</p><div class="word">${esc(from)}</div><h2>${t.gn[fromG]}</h2><p class="note">${t.room} ${esc(inv.toUpperCase())}</p>`:`<p>${t.inv}</p><div class="code">${esc(inv.toUpperCase())}</div>`}${er()}<form data-f="join" class="col"><label for="me">${t.your}</label><input id="me" maxlength="16" autocomplete="off" value="${esc(myName)}"><input type="hidden" id="cd" value="${esc(inv)}"><button class="go" ${busy?'disabled':''}>${busy?t.conn:t.joinb}</button></form><button class="bare" data-a="own">${t.own}</button>`;
+  else if(ph==='online')h=`<h2>${t.gn[G]}</h2><p>${t.many}</p>${er()}${err?backBtn(t):''}<label for="me">${t.your}</label><input id="me" maxlength="16" autocomplete="off" value="${esc(myName)}"><button class="go" data-a="create" ${busy?'disabled':''}>${busy?t.conn:t.create}</button><p>${t.or}</p><form class="row" data-f="join"><input id="cd" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="${t.code}" aria-label="${t.code}" value="${esc(draw.code||'')}"><button style="flex:0 0 auto" ${busy?'disabled':''}>${t.join}</button></form>`;
   if(ph==='join')h=tick.k?`<p class="err" role="alert">${t.nohost}</p>`:`<h2>${t.conn}</h2>`;
   if(ph==='lobby'&&S.g==='all'&&!host)h+=`<h1>${t.gn.all}</h1>${voteView(t)}<ul class="chips">${S.pl.map(p=>`<li>${esc(p.n)}</li>`).join('')}</ul>${shareBox(t)}`;
   else if(ph==='lobby'&&!host)h+=`<h2>${t.gn[S.g]||''}</h2>${wonView(t)}${S.g==='bomb'?wis():''}${readyView(t)}<p><b>${t.cnt} ${S.pl.length}</b></p><ul class="plist">${S.pl.map(p=>`<li class="${p.off?'dim':''}"><span>${plRow(p,t)}</span></li>`).join('')}</ul>${shareBox(t)}`;
-  else if(ph==='lobby')h+=`<h2>${t.gn[S.g]||''}</h2>${wonView(t)}<p>${t.code}</p><div class="code">${esc(code.toUpperCase())}</div><p class="note">${t.tell}</p><div id="qr"></div><div class="row"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${invText()}\n${url()}`)}">${t.wa}</a><button data-a="copy">${t.copy}</button></div>${navigator.share?`<button data-a="share">${t.share}</button>`:''}<p><b>${t.cnt} ${S.pl.length}</b></p><ul class="plist">${S.pl.map((p,i)=>`<li class="${p.off?'dim':''}"><span>${S.g==='all'?esc(p.n)+(p.off?` <small>${t.offl}</small>`:''):plRow(p,t)}</span>${host&&p.id!==uid?`<button data-a="kick" data-i="${i}" aria-label="${t.rm} ${esc(p.n)}">×</button>`:''}</li>`).join('')}</ul>${S.g==='all'?`${voteView(t)}<button class="bare" data-a="newr">${t.newr}</button>`:host?`${S.pl.length>2&&S.g==='bomb'?`<button data-a="mixr">${t.mix}</button>`:''}${setup()}<details data-r="${S.g}" ${rOpen[S.g]?'open':''}><summary>${t.rules}</summary><ol>${rulesOf(S.g,t).map(x=>`<li>${x}</li>`).join('')}</ol></details>${S.pl.length>1?`<p><b>${waitRd().length?`${t.rdy} ${nOn()-waitRd().length} / ${nOn()}`:t.rdall}</b></p>${waitRd().length?`<p class="note">${t.rdw} ${waitRd().map(p=>esc(p.n)).join(', ')}</p>`:''}`:''}<button class="go" data-a="begin" ${nOn()<need()||waitRd().length?'disabled':''}>${t.start}</button>${nOn()>=need()&&waitRd().length?`<button class="bare" data-a="beginf">${t.rdf}</button>`:''}${nOn()<need()?`<p class="note">${tour()?t.min3:t.min}</p>`:''}<button data-a="rev">${t.rev}</button><button class="bare" data-a="chg">${t.chg}</button><button class="bare" data-a="newr">${t.newr}</button>`:`${S.g==='bomb'?wis():''}<p>${t.wait}</p>`}`;
+  else if(ph==='lobby')h+=`<h2>${t.gn[S.g]||''}</h2>${wonView(t)}<p>${t.code}</p><div class="code">${esc(code.toUpperCase())}</div><p class="note">${t.tell}</p><div id="qr"></div><div class="row"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${invText()}\n${url()}`)}">${t.wa}</a><button data-a="copy">${t.copy}</button></div>${navigator.share?`<button data-a="share">${t.share}</button>`:''}<p><b>${t.cnt} ${S.pl.length}</b></p><ul class="plist">${S.pl.map((p,i)=>`<li class="${p.off?'dim':''}"><span>${S.g==='all'?esc(p.n)+(p.off?` <small>${t.offl}</small>`:''):plRow(p,t)}</span>${host&&p.id!==pid()?`<button data-a="kick" data-i="${i}" aria-label="${t.rm} ${esc(p.n)}">×</button>`:''}</li>`).join('')}</ul>${S.g==='all'?`${voteView(t)}<button class="bare" data-a="newr">${t.newr}</button>`:host?`${S.pl.length>2&&S.g==='bomb'?`<button data-a="mixr">${t.mix}</button>`:''}${setup()}<details data-r="${S.g}" ${rOpen[S.g]?'open':''}><summary>${t.rules}</summary><ol>${rulesOf(S.g,t).map(x=>`<li>${x}</li>`).join('')}</ol></details>${S.pl.length>1?`<p><b>${waitRd().length?`${t.rdy} ${nOn()-waitRd().length} / ${nOn()}`:t.rdall}</b></p>${waitRd().length?`<p class="note">${t.rdw} ${waitRd().map(p=>esc(p.n)).join(', ')}</p>`:''}`:''}<button class="go" data-a="begin" ${nOn()<need()||waitRd().length?'disabled':''}>${t.start}</button>${nOn()>=need()&&waitRd().length?`<button class="bare" data-a="beginf">${t.rdf}</button>`:''}${nOn()<need()?`<p class="note">${tour()?t.min3:t.min}</p>`:''}<button data-a="rev">${t.rev}</button><button class="bare" data-a="chg">${t.chg}</button><button class="bare" data-a="newr">${t.newr}</button>`:`${S.g==='bomb'?wis():''}<p>${t.wait}</p>`}`;
   if(ph==='react')h+=local?`<h2 id="ps">${t.padwait}</h2><div class="pads">${S.pl.map(p=>`<button data-pad="${esc(p.id)}">${esc(p.n)}</button>`).join('')}</div>`:`<div id="field"><p>${t.get}</p></div>`;
   if(ph==='ready'){const w=String(S.word),a=w.slice(-1).toUpperCase(),b=/[ėyūįųąę]/.test(w.slice(-1))?` ${t.orl} ${w.slice(-2,-1).toUpperCase()}`:'';
     h+=`<p>${t.begins}: <b>${esc(c.n)}</b></p>${me?`${wis()}<div class="word" lang="${S.lang==='en'?'en':'lt'}">${esc(w)}</div><p>${t.then} <b>${esc(a+b)}</b></p><button class="go" data-a="light">${t.light}</button>`:wis()+chips()}${adm&&!me&&c.off?`<button class="bare" data-a="skip">${t.skip}</button>`:''}`}
@@ -3247,7 +3265,7 @@ function draw(){
   if(ph==='pick')h+=me?`<h2>${esc(c.n)}, ${t.choose}</h2><p>${t.left} ${TK().length-S.used.length}</p><div class="tiles">${TK().map((_,i)=>`<button ${i===SPN?'class="special"':''} data-a="pick" data-i="${i}" ${S.used.includes(i)?'disabled':''}>${i===SPN?'★ SPECIAL ★':i+1}</button>`).join('')}</div>`:`<h2>${esc(c.n)} ${t.choosing}</h2>${chips()}`;
   if(ph==='pick'&&adm&&!me)h+=`<button class="bare" data-a="${{mem:'mskip',spy:'sgo',fox:'sgo'}[S.g]||'again'}">${t.skipt}</button>`;
   if(ph==='task'){const k=TK()[S.task]||TK()[0],o=lang==='en'?3:1;
-    h+=`<p><b>${esc(c.n)}</b></p><div class="task"><div class="n">${k===SPT?'★':TK().indexOf(k)+1}</div><h2>${k[o]}</h2><p>${k[o+1]}</p>${k[0]?timerBox(k[0],t):''}</div>${tour()?spyTask(t,adm):S.g==='mem'?(local||keeper().id===uid?`<div class="row"><button class="yes" data-a="did">${t.did}</button><button class="go" data-a="didnt">${t.didnt}</button></div>`:`<p>${t.ver} <b>${esc(keeper().n)}</b></p>`):adm?`<button class="${!k[0]||S.tm&&Date.now()>=tmr.end?'go':''}" data-a="again">${t.again}</button>${host?`<button data-a="rev">${t.rev}</button>`:''}`:`<p>${t.waita}</p>`}${chips()}`}
+    h+=`<p><b>${esc(c.n)}</b></p><div class="task"><div class="n">${k===SPT?'★':TK().indexOf(k)+1}</div><h2>${k[o]}</h2><p>${k[o+1]}</p>${k[0]?timerBox(k[0],t):''}</div>${tour()?spyTask(t,adm):S.g==='mem'?(local||keeper().id===pid()?`<div class="row"><button class="yes" data-a="did">${t.did}</button><button class="go" data-a="didnt">${t.didnt}</button></div>`:`<p>${t.ver} <b>${esc(keeper().n)}</b></p>`):adm?`<button class="${!k[0]||S.tm&&Date.now()>=tmr.end?'go':''}" data-a="again">${t.again}</button>${host?`<button data-a="rev">${t.rev}</button>`:''}`:`<p>${t.waita}</p>`}${chips()}`}
   const f=document.activeElement?.id;app.innerHTML=h;if(f==='nm')$('nm')?.focus();qr();
   if(ph==='run'&&me)later(()=>app.querySelector('.next')?.removeAttribute('disabled'),500);
   if(app.querySelector('.hold'))later(()=>app.querySelectorAll('.hold').forEach(b=>b.disabled=false),700);
@@ -3271,6 +3289,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 const takeName=()=>{myName=($('me')?.value||'').trim().slice(0,16);mem.set('name',myName);draw.code=$('cd')?.value||'';if(!myName){err=L().needname;draw();return false}return true};
 const act={
   game(b){G=gk(b.dataset.g);mem.set('g',G);scr='mode';err='';scrollTo(0,0)},
+  back(){const b=mem.get('back');if(b){myName=b.n;mem.set('name',myName);inv='';enter(b.code,false)}},own(){inv='';draw.code='';scr='home';err='';setHash('',1);scrollTo(0,0)},
   party(){G='all';inv='';scr='online';err='';scrollTo(0,0)},
   bv(b){send({bv:[S.vno,b.dataset.g]})},bvend(){voteDone()},rev(){if(host){fin.lobby();voteGame()}},
   chg(){const t=L();$('ask').innerHTML=`<h2>${t.chq}</h2><p>${t.wgs}</p>`+GM.filter(k=>k!==S.g).map(k=>`<button data-f="sw_${k}">${t.gn[k]}</button>`).join('')+`<button class="bare" data-f="stay">${t.back}</button>`;$('ask').showModal()},
@@ -3278,6 +3297,7 @@ const act={
   laps(b){laps=+b.dataset.l===1?1:2;mem.set('laps',laps);if(S&&host&&S.ph==='lobby'){S.laps=laps;commit()}},
   th(b){if(host&&S.ph==='lobby'){S.th=b.dataset.l;commit()}},mins(b){if(host&&S.ph==='lobby'){S.mins=+b.dataset.l;commit()}},sp(b){if(host&&S.ph==='lobby'){S.sp=+b.dataset.l;commit()}},
   st(b){if(host&&S.ph==='lobby'){S.st=b.dataset.l;commit()}},sec(b){if(host&&S.ph==='lobby'){S.sec=+b.dataset.l;commit()}},
+  ce(){mine={...mine,ce:S.turn}},bc(b){mine={...mine,ce:0};send({bc:[S.turn,+b.dataset.i]})},
   bt(){send({bt:S.turn})},bw(){send({bw:S.turn});seen=0},bd(){send({bd:S.turn})},tf(b){mine={...mine,tf:S.turn};send({tf:[S.turn,+b.dataset.i]})},
   ok(){send({k:S.turn})},nxo(){nxo=S.turn},nx(b){nxo=0;send({nx:[S.turn,b.dataset.id]})},sgo(){spyGo()},vsadm(){voteStart()},
   vs(){askYes(L().vsq,'',L().vsy,()=>send({vs:S.round}))},
@@ -3286,8 +3306,8 @@ const act={
   a(b){const ms=Math.round(performance.now()-qT.t);mine={...mine,a:S.turn};send({a:[S.turn,+b.dataset.i,ms]})},
   tv(b){mine={...mine,tv:S.turn};send({tv:[S.turn,+b.dataset.i]})},tie1(){verdict(1)},tie0(){verdict(0)},
   said(b){b.disabled=true;send({f:S.turn})},
-  right(){send({j:[S.turn,1]},local?judge().id:uid)},wrong(){send({j:[S.turn,0]},local?judge().id:uid)},
-  did(){send({d:[S.turn,1]},local?keeper().id:uid)},didnt(){send({d:[S.turn,0]},local?keeper().id:uid)},
+  right(){send({j:[S.turn,1]},local?judge().id:pid())},wrong(){send({j:[S.turn,0]},local?judge().id:pid())},
+  did(){send({d:[S.turn,1]},local?keeper().id:pid())},didnt(){send({d:[S.turn,0]},local?keeper().id:pid())},
   mskip(){memSkip()},tolobby(){fin.lobby()},
   local(){scr='local';err=''},online(){scr='online';err='';inv='';draw.code=''},
   del(b){names.splice(+b.dataset.i,1);mem.set('names',names)},mixl(){shuffle(names);mem.set('names',names)},
@@ -3296,8 +3316,8 @@ const act={
   mixr(){shuffle(S.pl);commit()},
   rk(){send({rk:S.g})},beginf(){if(host&&nOn()>=need())play()},
   begin(){if(!S){local=true;scr='game';S=fresh(names.map((n,i)=>({id:'p'+i,n})));S.wish=S.pl.filter(p=>wished.includes(p.n)).map(p=>p.id);H=blank()}if(nOn()>=need())play()},
-  create(){if(takeName()){let c='';while(c.length<4)c+=any([...'abcdefghjkmnprstuvz']);enter(c,true)}},
-  kick(b){const p=S.pl.splice(+b.dataset.i,1)[0];if(p){kicked.push(p.id);S.kick=kicked.slice(-20);commit()}},
+  create(){if(takeName()){let c=mem.get('mycode');if(!/^[a-z]{4}$/.test(c||'')){c='';while(c.length<4)c+=any([...'abcdefghjkmnprstuvz']);mem.set('mycode',c)}enter(c,true)}},
+  kick(b){const p=S.pl.splice(+b.dataset.i,1)[0];if(p){kicked.push(lastJ[p.id]||p.id);for(const k in S.al||{})if(S.al[k]===p.id)delete S.al[k];S.kick=kicked.slice(-20);commit()}},
   copyapp(b){navigator.clipboard?.writeText(appUrl()).then(()=>{b.textContent=L().copied},()=>{b.textContent=appUrl()})},
   share(){navigator.share({text:invText(),url:url()}).catch(()=>{})},
   copy(b){navigator.clipboard?.writeText(url()).then(()=>{b.textContent=L().copied},()=>{b.textContent=code.toUpperCase()})},
@@ -3332,8 +3352,8 @@ $('quit').onclick=()=>{if(S&&(S.ph!=='lobby'||host&&S.pl.length>1))ask();else if
 
 // ---------- start: resume after a reload, or open with a room code from the link ----------
 const g=mem.get('game'),hc=location.hash.slice(1).toLowerCase(),linked=/^[a-z]{4}$/.test(hc)?hc:'';
-if(g&&Date.now()-g.at<4*36e5&&(!linked||g.code===linked)){
-  if(g.local){S=g.S;H=g.H;local=true;scr='game';if(S.pz?.length){S.pz=[];thaw()}draw()}
+if(g&&Date.now()-g.at<12*36e5&&(!linked||g.code===linked)){
+  if(g.local){S=g.S;H=g.H;local=true;scr='game';if(S.pz?.length){S.pz=[];thaw()}else awakeFix(g.at);draw()}
   else if(myName)enter(g.code,!g.guest,g);else draw();
 }else{if(linked){scr='online';inv=linked;myName=''}draw()}
 addEventListener('hashchange',()=>{const c=location.hash.slice(1).toLowerCase();if(!S&&!R&&!busy&&/^[a-z]{4}$/.test(c)){inv=c;myName='';scr='online';err='';draw()}});
