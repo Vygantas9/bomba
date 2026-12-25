@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <script>
 // telefonas gali laikyti seną puslapio kopiją: jei yra naujesnė versija, iškart ją atidarome
-const BUILD='1225135422';
+const BUILD='1225140156';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^\d{10}$/.test(v)&&v!==BUILD&&!location.search.includes(v)&&performance.now()<6000){const n=new URLSearchParams(location.search).get('n');location.replace(location.pathname+'?v='+v+(n?'&n='+encodeURIComponent(n):'')+((location.search.match(/&g=(mem|spy|fox|all)/)||[''])[0])+location.hash)}}).catch(()=>{});
 </script>
 <style>
@@ -131,6 +131,7 @@ label{text-align:left;font-weight:700;font-size:16px}
 .pads button:last-child:nth-child(odd){grid-column:1/-1}.pads.now button:not(:disabled){background:var(--hot);color:var(--onhot)}
 .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .tiles button{padding:0;aspect-ratio:1;font-size:24px;font-weight:800;background:var(--ink);color:var(--bg);border-radius:18px}
+.tiles button.special{grid-column:span 4;aspect-ratio:auto;background:linear-gradient(100deg,#ffcf3f,#ff7a4a 55%,#d92a12);color:#2a1024;border-color:#2a1024;letter-spacing:.04em}
 .tiles button:disabled{background:none;color:var(--ink);opacity:.3;text-decoration:line-through}
 .task{background:var(--card);border-radius:28px;padding:24px 20px;display:grid;gap:12px;justify-items:center}
 .task .n{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:30px;font-weight:800}
@@ -2594,7 +2595,7 @@ let names=mem.get('names')||[],myName=mem.get('name')||'';
 const L=()=>T[lang==='en'?'en':'lt'];
 const roomP=(async()=>{try{return await window.claude?.use('room')??null}catch{return null}})();
 
-const fresh=pl=>({c0:Date.now(),g:G,vt:{},vno:1,vw:null,laps,th:'loc',mins:5,sp:0,st:'all',sec:60,tg:'',q:0,win:[],lang:wl==='en'?'en':'lt',ph:'lobby',pl,act:0,round:0,turn:0,word:'',used:[],task:-1,delay:0,wait:0});
+const fresh=pl=>({c0:Date.now(),wish:[],g:G,vt:{},vno:1,vw:null,laps,th:'loc',mins:5,sp:0,st:'all',sec:60,tg:'',q:0,win:[],lang:wl==='en'?'en':'lt',ph:'lobby',pl,act:0,round:0,turn:0,word:'',used:[],task:-1,delay:0,wait:0});
 const blank=()=>({bomb:0,settle:0,limit:0,boom:0,since:0,taps:{},seen:[]});
 // laikmatį paleidžia adminas; jei užduotį atlieka pats adminas – kitas žaidėjas iš eilės
 function keeper(){const i=S.pl.findIndex(p=>p.id===S.h);return S.pl[i<0||i===S.act?step(S.act):i]||{}}
@@ -2631,7 +2632,7 @@ function tick(){
     else if(now>H.limit){const on=S.pl.map((p,i)=>p.off?-1:i).filter(i=>i>=0);starter(on.length?any(on):0)}
   }
   if(S.ph==='run'){
-    if(now>=H.bomb){S.pl[S.act].x=(S.pl[S.act].x||0)+1;S.ph='boom';H.boom=now+2600;if(S.used.length>=K.length)S.used=[];commit()}
+    if(now>=H.bomb){S.pl[S.act].x=(S.pl[S.act].x||0)+1;S.ph='boom';H.boom=now+2600;if(S.used.length>=TK().length)S.used=[];commit()}
     else if(cur().off&&step(S.act)!==S.act)pass();
   }
   if(S.g==='fox')foxTick(now);if(tour())spyTick(now);
@@ -2723,7 +2724,11 @@ const K2=[
 [15,'Pantomimos sportininkas','Sugalvok sporto šaką ir per 15 sekundžių parodyk ją be žodžių ir garsų, kad kiti atspėtų.','Mime athlete','Think of a sport and act it out in 15 seconds without words or sounds so the others can guess.'],
 [0,'Prasmingas tostas','Pakelk savo stiklinę ir pasakyk trumpą, juokingą tostą už visų sėdinčiųjų gerą atmintį.','A meaningful toast','Raise your glass and give a short, funny toast to everyone’s good memory.'],
 [10,'Dirigentas','10 sekundžių energingai diriguok įsivaizduojamam orkestrui.','Conductor','Conduct an imaginary orchestra energetically for 10 seconds.']];
-const TK=()=>({mem:K2,spy:K3,fox:K4}[S.g]||K);
+// SPECIAL: atsiranda bet kuriame žaidime, kai visi kambario žaidėjai yra pasakę, ko norėtų per Kalėdas
+const SPN=26,SPT=[0,'Kalėdų Senelio atmintis','Išvardink, kokių Kalėdų dovanų norėtų kiekvienas žaidėjas.','Santa’s memory','Name the Christmas gift that each player would like.'];
+let wished=[]; // žaidžiant vienu telefonu – vardai, kurie jau pasakė savo norą
+const specialOn=()=>{const on=S.pl.filter(p=>!p.off);return on.length>1&&on.every(p=>S.wish?.includes(p.id))};
+const TK=()=>{const a={mem:K2,spy:K3,fox:K4}[S.g]||K;return S.task===SPN||specialOn()?[...a,SPT]:a};
 const other=(a,no)=>{const b=a.filter(x=>x!==no);return any(b.length?b:a)}; // atsitiktinis, bet ne tas pats du kartus iš eilės
 const at=id=>S.pl.findIndex(p=>p.id===id),nameOf=id=>(S.pl[at(id)]||{}).n||'';
 // ----- balsavimas, ką žaisti: S.g === 'all', kol žaidimas neišrinktas -----
@@ -2750,11 +2755,11 @@ function factNext(){ // I fazė: visi po kartą, atsitiktine tvarka
   const all=S.laps+1;if(!on.length||low>=all)return quizNext(); // +1 – dovanos sakinys
   const p=other(on.filter(p=>sp(p)===low),S.pl[S.act]);S.act=S.pl.indexOf(p);
   let q;
-  if(!sp(p)){H.gift||={};q=H.gift[p.id]==null?GIFT:GIFT.filter(i=>i!==H.gift[p.id])} // kitame žaidime – kita proga
+  if(!sp(p)){H.gift||={};q=H.gift[p.id]==null?[GIFT[0]]:GIFT.filter(i=>i!==H.gift[p.id])} // kitame žaidime – kita proga
   else{const rest=Q.map((_,i)=>i).filter(i=>!GIFT.includes(i));q=rest.filter(i=>!H.qs.includes(i));if(!q.length)q=rest.filter(i=>!H.facts.some(f=>f[0]===p.id&&f[1]===i))}
   S.q=any(q);if(!sp(p))H.gift[p.id]=S.q;H.qs.push(S.q);S.fi=[on.reduce((a,p)=>a+Math.min(all,sp(p)),0)+1,on.length*all];S.ph='fact';S.turn++;commit()}
 function quizNext(){ // II fazė: atsitiktinis spėjantis ir atsitiktinis kito žmogaus faktas
-  const live=S.pl.filter(p=>!p.out);if(live.length<2)return over();
+  const live=S.pl.filter(p=>!p.out);S.task=-1;if(live.length<2)return over();
   const on=live.filter(p=>!p.off),g=other(on.length?on:live,S.pl[S.act]);
   const f=H.facts.filter(f=>f[0]!==g.id&&at(f[0])>=0);if(!f.length)return over();
   const key=f=>g.id+'|'+f[0]+'|'+f[1];let c=f.filter(f=>!H.asked.includes(key(f)));
@@ -2765,8 +2770,8 @@ function judge(){const p=S.pl[at(S.tg)];return p&&!p.out&&!p.off?p:keeper()} // 
 function over(){const live=S.pl.filter(p=>!p.out),b=Math.max(...live.map(p=>p.pt||0));S.win=live.filter(p=>(p.pt||0)===b).map(p=>p.id);S.ph='over';commit()}
 function memIntent(id,m){
   const me=S.pl[S.act],two=x=>Array.isArray(x)&&x[0]===S.turn;
-  if(S.ph==='fact'&&id===me.id&&m.f===S.turn){H.facts.push([id,S.q]);H.sp[id]=(H.sp[id]||0)+1;factNext()}
-  else if(S.ph==='ask'&&id===judge().id&&two(m.j)){if(m.j[1]===1){me.pt=(me.pt||0)+1;quizNext()}else{if(S.used.length>=K2.length)S.used=[];S.ph='pick';commit()}}
+  if(S.ph==='fact'&&id===me.id&&m.f===S.turn){H.facts.push([id,S.q]);if(S.q===GIFT[0]&&!(S.wish||=[]).includes(id)){S.wish.push(id);wished.push(nameOf(id))}H.sp[id]=(H.sp[id]||0)+1;factNext()}
+  else if(S.ph==='ask'&&id===judge().id&&two(m.j)){if(m.j[1]===1){me.pt=(me.pt||0)+1;quizNext()}else{if(S.used.length>=TK().length)S.used=[];S.ph='pick';commit()}}
   else if(S.ph==='task'&&id===keeper().id&&two(m.d)){if(m.d[1]===1)me.pt=(me.pt||0)-1;else me.out=1;quizNext()}
 }
 function memSkip(){if(S.ph==='fact'){H.sp[cur().id]=S.laps+1;factNext()}else quizNext()}
@@ -3166,10 +3171,10 @@ function draw(){
   if(['fact','ask','over'].includes(ph))h+=memView(ph,t,me,c,adm);
   if(['role','talk','guess','vote','res','quiz','qres','sum'].includes(ph))h+=spyView(ph,t,me,c,adm);
   if(['tell','story','grill','judge','bres'].includes(ph))h+=foxView(ph,t,c,adm);
-  if(ph==='pick')h+=me?`<h2>${esc(c.n)}, ${t.choose}</h2><p>${t.left} ${TK().length-S.used.length}</p><div class="tiles">${TK().map((_,i)=>`<button data-a="pick" data-i="${i}" ${S.used.includes(i)?'disabled':''}>${i+1}</button>`).join('')}</div>`:`<h2>${esc(c.n)} ${t.choosing}</h2>${chips()}`;
+  if(ph==='pick')h+=me?`<h2>${esc(c.n)}, ${t.choose}</h2><p>${t.left} ${TK().length-S.used.length}</p><div class="tiles">${TK().map((_,i)=>`<button ${i===SPN?'class="special"':''} data-a="pick" data-i="${i}" ${S.used.includes(i)?'disabled':''}>${i===SPN?'★ SPECIAL ★':i+1}</button>`).join('')}</div>`:`<h2>${esc(c.n)} ${t.choosing}</h2>${chips()}`;
   if(ph==='pick'&&adm&&!me)h+=`<button class="bare" data-a="${{mem:'mskip',spy:'sgo',fox:'sgo'}[S.g]||'again'}">${t.skipt}</button>`;
   if(ph==='task'){const k=TK()[S.task]||TK()[0],o=lang==='en'?3:1;
-    h+=`<p><b>${esc(c.n)}</b></p><div class="task"><div class="n">${TK().indexOf(k)+1}</div><h2>${k[o]}</h2><p>${k[o+1]}</p>${k[0]?timerBox(k[0],t):''}</div>${tour()?spyTask(t,adm):S.g==='mem'?(local||keeper().id===uid?`<div class="row"><button class="yes" data-a="did">${t.did}</button><button class="go" data-a="didnt">${t.didnt}</button></div>`:`<p>${t.ver} <b>${esc(keeper().n)}</b></p>`):adm?`<button class="${!k[0]||S.tm&&Date.now()>=tmr.end?'go':''}" data-a="again">${t.again}</button>`:`<p>${t.waita}</p>`}${chips()}`}
+    h+=`<p><b>${esc(c.n)}</b></p><div class="task"><div class="n">${k===SPT?'★':TK().indexOf(k)+1}</div><h2>${k[o]}</h2><p>${k[o+1]}</p>${k[0]?timerBox(k[0],t):''}</div>${tour()?spyTask(t,adm):S.g==='mem'?(local||keeper().id===uid?`<div class="row"><button class="yes" data-a="did">${t.did}</button><button class="go" data-a="didnt">${t.didnt}</button></div>`:`<p>${t.ver} <b>${esc(keeper().n)}</b></p>`):adm?`<button class="${!k[0]||S.tm&&Date.now()>=tmr.end?'go':''}" data-a="again">${t.again}</button>`:`<p>${t.waita}</p>`}${chips()}`}
   const f=document.activeElement?.id;app.innerHTML=h;if(f==='nm')$('nm')?.focus();qr();
   if(ph==='run'&&me)later(()=>app.querySelector('.next')?.removeAttribute('disabled'),500);
   if(app.querySelector('.hold'))later(()=>app.querySelectorAll('.hold').forEach(b=>b.disabled=false),700);
@@ -3214,7 +3219,7 @@ const act={
   wl(b){wl=b.dataset.l==='en'?'en':'lt';mem.set('wl',wl);if(S&&S.ph==='lobby'&&(host||local)){S.lang=wl;commit()}},
   newr(){leave();scr='online';inv='';draw.code='';myName='';try{history.replaceState(null,'',location.pathname+location.search)}catch{}scrollTo(0,0)},
   mixr(){shuffle(S.pl);commit()},
-  begin(){if(!S){local=true;scr='game';S=fresh(names.map((n,i)=>({id:'p'+i,n})));H=blank()}if(S.pl.length>=need())play()},
+  begin(){if(!S){local=true;scr='game';S=fresh(names.map((n,i)=>({id:'p'+i,n})));S.wish=S.pl.filter(p=>wished.includes(p.n)).map(p=>p.id);H=blank()}if(S.pl.length>=need())play()},
   create(){if(takeName()){let c='';while(c.length<4)c+=any([...'abcdefghjkmnprstuvz']);enter(c,true)}},
   kick(b){const p=S.pl.splice(+b.dataset.i,1)[0];if(p){kicked.push(p.id);S.kick=kicked.slice(-20);commit()}},
   share(){navigator.share({text:invText(),url:url()}).catch(()=>{})},
