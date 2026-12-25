@@ -58,6 +58,7 @@ body[data-p=run] #spark,body[data-p=home] #spark{opacity:1}
 <g id="spark"><path d="M252 10l8 19 19-9-9 19 20 5-20 8 10 19-20-8-8 20-8-20-19 9 8-20-20-8 20-6-9-19 20 9z" fill="#f0371f"/><circle cx="252" cy="44" r="11" fill="#fff6da"/></g>
 </g></svg></div>
 <style>
+#app .col{display:flex;flex-direction:column;gap:12px}
 #app{margin-top:12px;display:flex;flex-direction:column;gap:12px;text-align:center}
 .row{display:flex;gap:10px}.row>*{flex:1}
 label{text-align:left;font-weight:700;font-size:16px}
@@ -2450,7 +2451,7 @@ const T={
 lt:{t:'Bomba',sub:'Pasakyk žodį, spausk TOLIAU ir melskis, kad nesprogtų pas tave.',one:'Žaisti vienu telefonu',many:'Kiekvienas su savo telefonu',rules:'Taisyklės',
 r:['Greičiausias pradeda ir gauna pirmą žodį.','Kitas žaidėjas sako žodį, kuris prasideda paskutine ankstesnio žodžio raide. Jei raidė sunki (ė, y, ū…), galima imti priešpaskutinę.','Pasakei – spausk TOLIAU, eilė pereina kitam.','Bomba sprogsta slaptu metu, po 15–60 sekundžių.','Pas ką sprogo, tas renkasi skaičių nuo 1 iki 26 ir atlieka užduotį.'],
 who:'Kas žaidžia?',order:'Susėskite ratu ir surašykite vardus ta pačia tvarka.',name:'Vardas',add:'Pridėti',mix:'Sumaišyti eilę',start:'PRADĖTI',min:'Reikia bent 2 žaidėjų.',dup:'Toks vardas jau yra.',full:'Daugiausia 20 žaidėjų.',
-your:'Tavo vardas',create:'Sukurti kambarį',code:'Kambario kodas',join:'Prisijungti',or:'arba prisijunk prie esamo',back:'Atgal',room:'Kambarys',copy:'Kopijuoti nuorodą',copied:'Nukopijuota',tell:'Nuskenuok telefono kamera arba įvesk kodą.',wa:'Siųsti per WhatsApp',share:'Dalintis kitur…',msg:'Žaidžiam „Bombą“! Kambario kodas:',cnt:'Žaidėjai:',wait:'Laukiam, kol adminas pradės.',conn:'Jungiamasi…',
+your:'Tavo vardas',create:'Sukurti kambarį',code:'Kambario kodas',join:'Prisijungti',joinb:'PRISIJUNGTI',inv:'Tave pakvietė į kambarį',own:'Kurti savo kambarį',or:'arba prisijunk prie esamo',back:'Atgal',room:'Kambarys',copy:'Kopijuoti nuorodą',copied:'Nukopijuota',tell:'Nuskenuok telefono kamera arba įvesk kodą.',wa:'Siųsti per WhatsApp',share:'Dalintis kitur…',msg:'Žaidžiam „Bombą“! Kambario kodas:',cnt:'Žaidėjai:',wait:'Laukiam, kol adminas pradės.',conn:'Jungiamasi…',
 nr:'Nepavyko prisijungti prie ryšio serverio. Patikrink internetą ir bandyk dar kartą.',nohost:'Kambarys nerastas arba adminas atsijungęs.',lost:'Adminas atsijungė. Laukiam, kol grįš.',needname:'Įrašyk vardą.',needcode:'Kodas – 4 raidės.',gone:'Adminas tave pašalino iš kambario.',
 get:'Pasiruošk… Gaudyk burbuliuką!',padwait:'Pirštai ant savo vardo… palaukit',padnow:'SPAUSK!',got:'Pagauta! Laukiam kitų…',early:'per anksti',
 begins:'Pradeda',first:'Pirmas žodis',then:'Kitas žodis iš raidės',orl:'arba',light:'UŽDEGTI',turn:'Eilė',you:'Tavo eilė!',next:'TOLIAU',soon:'Kitas:',boom:'BUM!',at:'Sprogo pas',
@@ -2458,7 +2459,7 @@ choose:'rinkis užduotį',choosing:'renkasi užduotį…',left:'Liko užduočių
 en:{t:'Bomb',sub:'Say a word, hit NEXT and pray it doesn’t blow up on you.',one:'Play on one phone',many:'Everyone on their own phone',rules:'Rules',
 r:['The fastest player starts and gets the first word.','The next player says a word that begins with the last letter of the previous one. If the letter is hard, take the one before it.','Said it? Hit NEXT and the turn moves on.','The bomb goes off at a secret moment, after 15–60 seconds.','Whoever is holding it picks a number from 1 to 26 and does the task.'],
 who:'Who’s playing?',order:'Sit in a circle and enter names in the same order.',name:'Name',add:'Add',mix:'Shuffle order',start:'START',min:'You need at least 2 players.',dup:'That name is taken.',full:'20 players at most.',
-your:'Your name',create:'Create a room',code:'Room code',join:'Join',or:'or join an existing one',back:'Back',room:'Room',copy:'Copy link',copied:'Copied',tell:'Scan with a phone camera or enter the code.',wa:'Send via WhatsApp',share:'Share elsewhere…',msg:'Let’s play Bomb! Room code:',cnt:'Players:',wait:'Waiting for the host to start.',conn:'Connecting…',
+your:'Your name',create:'Create a room',code:'Room code',join:'Join',joinb:'JOIN',inv:'You’re invited to room',own:'Create my own room',or:'or join an existing one',back:'Back',room:'Room',copy:'Copy link',copied:'Copied',tell:'Scan with a phone camera or enter the code.',wa:'Send via WhatsApp',share:'Share elsewhere…',msg:'Let’s play Bomb! Room code:',cnt:'Players:',wait:'Waiting for the host to start.',conn:'Connecting…',
 nr:'Could not reach the connection server. Check your internet and try again.',nohost:'Room not found, or the host is offline.',lost:'The host dropped out. Waiting for them to return.',needname:'Enter a name.',needcode:'The code is 4 letters.',gone:'The host removed you from the room.',
 get:'Get ready… Catch the bubble!',padwait:'Fingers over your name… wait',padnow:'TAP!',got:'Got it! Waiting for the others…',early:'too early',
 begins:'Starting',first:'First word',then:'Next letter',orl:'or',light:'LIGHT IT',turn:'Turn',you:'Your turn!',next:'NEXT',soon:'Up next:',boom:'BOOM!',at:'It blew up on',
@@ -2502,7 +2503,7 @@ let lang=mem.get('lang')||'lt',mute=!!mem.get('mute'),scr='home',err='',busy=fal
 let S=null;         // shared state, visible to every phone
 let H=null;         // host only: secret deadlines, never sent
 let R=null,code='',host=false,local=false,peers=[],lostAt=0,kicked=[],gone={},joinT=0;
-let names=mem.get('names')||[],myName=mem.get('name')||'';
+let inv='';let names=mem.get('names')||[],myName=mem.get('name')||'';
 const L=()=>T[S?S.lang==='en'?'en':'lt':lang];
 const roomP=(async()=>{try{return await window.claude?.use('room')??null}catch{return null}})();
 
@@ -2611,7 +2612,8 @@ function draw(){
   if(R&&!host&&tick.k&&S)h+=`<p class="err" role="alert">${t.lost}</p>`;
   if(ph==='home')h=`<h1>${t.t}</h1><p>${t.sub}</p>${er()}<button class="go" data-a="local">${t.one}</button><button data-a="online">${t.many}</button><details><summary>${t.rules}</summary><ol>${t.r.map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
   if(ph==='local')h=`<h2>${t.who}</h2><p>${t.order}</p>${er()}<form class="row" data-f="add"><input id="nm" maxlength="16" autocomplete="off" placeholder="${t.name}" aria-label="${t.name}"><button style="flex:0 0 auto">${t.add}</button></form><ul class="plist">${names.map((n,i)=>`<li><span>${esc(n)}</span><button data-a="del" data-i="${i}" aria-label="${t.rm} ${esc(n)}">×</button></li>`).join('')}</ul>${names.length>2?`<button data-a="mixl">${t.mix}</button>`:''}<button class="go" data-a="begin" ${names.length<2?'disabled':''}>${t.start}</button>${names.length<2?`<p class="note">${t.min}</p>`:''}`;
-  if(ph==='online')h=`<h2>${t.many}</h2>${er()}<label for="me">${t.your}</label><input id="me" maxlength="16" autocomplete="off" value="${esc(myName)}"><button class="go" data-a="create" ${busy?'disabled':''}>${busy?t.conn:t.create}</button><p>${t.or}</p><form class="row" data-f="join"><input id="cd" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="${t.code}" aria-label="${t.code}" value="${esc(draw.code||'')}"><button style="flex:0 0 auto" ${busy?'disabled':''}>${t.join}</button></form>`;
+  if(ph==='online'&&inv)h=`<p>${t.inv}</p><div class="code">${esc(inv.toUpperCase())}</div>${er()}<form data-f="join" class="col"><label for="me">${t.your}</label><input id="me" maxlength="16" autocomplete="off" value="${esc(myName)}"><input type="hidden" id="cd" value="${esc(inv)}"><button class="go" ${busy?'disabled':''}>${busy?t.conn:t.joinb}</button></form><button class="bare" data-a="online">${t.own}</button>`;
+  else if(ph==='online')h=`<h2>${t.many}</h2>${er()}<label for="me">${t.your}</label><input id="me" maxlength="16" autocomplete="off" value="${esc(myName)}"><button class="go" data-a="create" ${busy?'disabled':''}>${busy?t.conn:t.create}</button><p>${t.or}</p><form class="row" data-f="join"><input id="cd" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="${t.code}" aria-label="${t.code}" value="${esc(draw.code||'')}"><button style="flex:0 0 auto" ${busy?'disabled':''}>${t.join}</button></form>`;
   if(ph==='join')h=tick.k?`<p class="err" role="alert">${t.nohost}</p>`:`<h2>${t.conn}</h2>`;
   if(ph==='lobby')h+=`<p>${t.code}</p><div class="code">${esc(code.toUpperCase())}</div><p class="note">${t.tell}</p><div id="qr"></div><div class="row"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${t.msg} ${code.toUpperCase()}\n${url()}`)}">${t.wa}</a><button data-a="copy">${t.copy}</button></div>${navigator.share?`<button data-a="share">${t.share}</button>`:''}<p><b>${t.cnt} ${S.pl.length}</b></p><ul class="plist">${S.pl.map((p,i)=>`<li><span>${esc(p.n)}</span>${host&&p.id!==uid?`<button data-a="kick" data-i="${i}" aria-label="${t.rm} ${esc(p.n)}">×</button>`:''}</li>`).join('')}</ul>${host?`${S.pl.length>2?`<button data-a="mixr">${t.mix}</button>`:''}<button class="go" data-a="begin" ${S.pl.length<2?'disabled':''}>${t.start}</button>${S.pl.length<2?`<p class="note">${t.min}</p>`:''}`:`<p>${t.wait}</p>`}`;
   if(ph==='react')h+=local?`<h2 id="ps">${t.padwait}</h2><div class="pads">${S.pl.map(p=>`<button data-pad="${esc(p.id)}">${esc(p.n)}</button>`).join('')}</div>`:`<div id="field"><p>${t.get}</p></div>`;
@@ -2641,7 +2643,7 @@ function go(round){
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}};
 const takeName=()=>{myName=($('me')?.value||'').trim().slice(0,16);mem.set('name',myName);draw.code=$('cd')?.value||'';if(!myName){err=L().needname;draw();return false}return true};
 const act={
-  local(){scr='local';err=''},online(){scr='online';err=''},
+  local(){scr='local';err=''},online(){scr='online';err='';inv='';draw.code=''},
   del(b){names.splice(+b.dataset.i,1);mem.set('names',names)},mixl(){shuffle(names);mem.set('names',names)},
   mixr(){shuffle(S.pl);commit()},
   begin(){if(!S){local=true;scr='game';S=fresh(names.map((n,i)=>({id:'p'+i,n})));H=blank()}if(S.pl.length>1)react()},
@@ -2670,7 +2672,8 @@ const g=mem.get('game'),hc=location.hash.slice(1).toLowerCase(),linked=/^[a-z]{4
 if(g&&Date.now()-g.at<4*36e5&&(!linked||g.code===linked)){
   if(g.local){S=g.S;H=g.H;local=true;scr='game';draw()}
   else if(myName)enter(g.code,!g.guest,g);else draw();
-}else{if(linked){scr='online';draw.code=linked.toUpperCase()}draw()}
+}else{if(linked){scr='online';inv=linked}draw()}
+addEventListener('hashchange',()=>{const c=location.hash.slice(1).toLowerCase();if(!S&&!R&&!busy&&/^[a-z]{4}$/.test(c)){inv=c;scr='online';err='';draw()}});
 }
 </script>
 </body>
