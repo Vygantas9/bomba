@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <script>
 // telefonas gali laikyti seną puslapio kopiją: jei yra naujesnė versija, iškart ją atidarome
-const BUILD='1225125340';
+const BUILD='1225125754';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^\d{10}$/.test(v)&&v!==BUILD&&!location.search.includes(v)&&performance.now()<6000){const n=new URLSearchParams(location.search).get('n');location.replace(location.pathname+'?v='+v+(n?'&n='+encodeURIComponent(n):'')+(location.search.includes('g=mem')?'&g=mem':'')+location.hash)}}).catch(()=>{});
 </script>
 <style>
@@ -38,7 +38,8 @@ input{width:100%;background:var(--card);padding:8px 16px}
 #stage{display:grid;place-items:center;flex:1 1 190px;min-height:170px;max-height:380px}
 body[data-p=ask] #stage,body[data-p=fact] #stage{flex-basis:130px;min-height:120px}
 #stage svg{width:min(76vw,330px);height:100%;max-height:360px;overflow:visible}
-body[data-g=mem] .sb,body:not([data-g=mem]) .se{display:none}#eleG{transform-origin:150px 200px;animation:bob 3.4s ease-in-out infinite}
+body[data-g=mem] .sb,body:not([data-g=mem]) .se{display:none}@keyframes scr{50%{transform:translate(7px,5px) rotate(5deg)}}.scr{transform-origin:68px 82px;animation:scr .38s ease-in-out infinite}
+#eleG{transform-origin:150px 200px;animation:bob 3.4s ease-in-out infinite}
 body[data-p=home] #stage{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;opacity:0}
 body[data-p=over] #stage,body[data-p=pick] #stage,body[data-p=task] #stage,body[data-p=setup] #stage,body[data-p=react] #stage,body[data-p=lobby] #stage{display:none}
 #bombG{transform-origin:150px 190px;animation:bob 3s ease-in-out infinite}
@@ -67,6 +68,7 @@ body[data-p=run] #spark,body[data-p=home] #spark,body[data-p=mode] #spark{opacit
 </g></svg>
 <svg class="se" viewBox="0 0 300 310" aria-hidden="true"><ellipse cx="150" cy="297" rx="92" ry="10" fill="var(--soft)"/>
 <g id="eleG">
+<path d="M104 268C22 268 0 160 58 92" fill="none" stroke="#3a1d12" stroke-width="36" stroke-linecap="round"/><path d="M104 268C22 268 0 160 58 92" fill="none" stroke="#8a4f2d" stroke-width="26" stroke-linecap="round"/>
 <path d="M82 296c-6-48 22-74 66-74s72 26 66 74z" fill="#8a4f2d" stroke="#3a1d12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M116 296c-4-30 8-46 32-46s36 16 32 46z" fill="#f2c08f"/>
 <circle cx="52" cy="142" r="28" fill="#8a4f2d" stroke="#3a1d12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="52" cy="142" r="15" fill="#f2a98a"/><circle cx="244" cy="142" r="28" fill="#8a4f2d" stroke="#3a1d12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="244" cy="142" r="15" fill="#f2a98a"/>
 <path d="M148 46c56 0 90 36 90 92 0 58-38 94-90 94s-90-36-90-94c0-56 34-92 90-92z" fill="#8a4f2d" stroke="#3a1d12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -77,8 +79,8 @@ body[data-p=run] #spark,body[data-p=home] #spark,body[data-p=mode] #spark{opacit
 <path d="M97 119q0-18 21-18 20 0 21 18-20-8-42 0z" fill="#e0a673" stroke="#3a1d12" stroke-width="5" stroke-linecap="round"/>
 <ellipse cx="141" cy="158" rx="4" ry="5" fill="#3a1d12"/><ellipse cx="156" cy="158" rx="4" ry="5" fill="#3a1d12"/>
 <path d="M124 188q14-10 26-2 12 8 24-6" fill="none" stroke="#3a1d12" stroke-width="6" stroke-linecap="round"/><path d="M172 186q10 2 12-8" fill="none" stroke="#3a1d12" stroke-width="4" stroke-linecap="round"/>
-<path d="M86 284c-30-10-34-52-4-66" fill="none" stroke="#3a1d12" stroke-width="32" stroke-linecap="round"/><path d="M86 284c-30-10-34-52-4-66" fill="none" stroke="#8a4f2d" stroke-width="22" stroke-linecap="round"/>
-<path d="M76 212c-6-16 12-26 24-18l26 6c12 2 12 16 0 16l-10 0c6 8 0 18-12 18-18 2-24-8-28-22z" fill="#f2c08f" stroke="#3a1d12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M104 198l8-18c4-10 18-6 14 6l-6 18" fill="#f2c08f" stroke="#3a1d12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="scr"><path d="M78 74L112 50M80 80L122 66M80 86L122 84M76 92L112 101" fill="none" stroke="#3a1d12" stroke-width="25" stroke-linecap="round"/><circle cx="68" cy="82" r="25" fill="#f2c08f" stroke="#3a1d12" stroke-width="5"/><path d="M78 74L112 50M80 80L122 66M80 86L122 84M76 92L112 101" fill="none" stroke="#f2c08f" stroke-width="15" stroke-linecap="round"/><path d="M92 74l24-9M93 83l24-1M90 91l18 5" fill="none" stroke="#3a1d12" stroke-width="3" stroke-linecap="round"/></g>
+<path d="M100 28l-9-14M80 38l-14-10M122 24l-2-15" stroke="#fff6da" stroke-width="6" stroke-linecap="round"/>
 <path d="M238 26q2-18 20-18 18 1 17 17-1 11-12 15-6 3-6 11" fill="none" stroke="#e8452c" stroke-width="9" stroke-linecap="round"/><circle cx="256" cy="67" r="6" fill="#e8452c"/></g></svg></div>
 <style>
 .wl{display:grid;gap:8px;background:var(--soft);border-radius:20px;padding:14px}.wl [aria-pressed=true]{background:var(--ink);color:var(--bg)}
