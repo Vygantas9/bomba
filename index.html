@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <script>
 // telefonas gali laikyti seną puslapio kopiją: jei yra naujesnė versija, iškart ją atidarome
-const BUILD='1225130904';
+const BUILD='1225131214';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^\d{10}$/.test(v)&&v!==BUILD&&!location.search.includes(v)&&performance.now()<6000){const n=new URLSearchParams(location.search).get('n');location.replace(location.pathname+'?v='+v+(n?'&n='+encodeURIComponent(n):'')+((location.search.match(/&g=(mem|spy)/)||[''])[0])+location.hash)}}).catch(()=>{});
 </script>
 <style>
@@ -2955,6 +2955,9 @@ function timerBox(sec,t){
 function count(){const e=$('cnt');if(!e||!S?.tm)return;const q=Math.ceil((tmr.end-Date.now())/1000);
   if(q>0){const x=S.ph==='talk'?Math.floor(q/60)+':'+String(q%60).padStart(2,'0'):String(q);if(e.textContent!==x)e.textContent=x;if(tmr.said!==q){tmr.said=q;if(S.ph!=='talk'||q<11)beep(q<4?1200:700,.05,.2)}later(count,100)}
   else{e.textContent=L().done;if(tmr.said!=='x'){if(tmr.said){beep(880,.7,.45);try{navigator.vibrate?.(400)}catch{}}tmr.said='x';if(S.ph!=='talk'){last='';draw()}}}}
+let press=0;
+addEventListener('pointerdown',e=>{if(e.target.closest?.('#app button:not(#card):not(#bub)'))press=Date.now()},true);
+for(const x of['pointerup','pointercancel'])addEventListener(x,()=>{if(press)setTimeout(()=>{press=0;draw()},0)},true);
 let tmr={},last='',timers=[];
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 function draw(){
@@ -2965,6 +2968,7 @@ function draw(){
   $('snd').textContent=mute?t.off:t.on;$('quit').hidden=scr==='home'&&!S;$('quit').textContent=S&&S.ph!=='lobby'?t.quit:t.back;
   const bg=ph==='boom';if(bg===$('boom').hidden){$('boom').hidden=!bg;if(bg)bang()}
   if(bg){$('bt').textContent=t.boom;$('bw').textContent=`${t.at}: ${cur().n}`}
+  if(press&&Date.now()-press<1500){clearTimeout(draw.w);draw.w=setTimeout(draw,1550);return} // nekeičiam ekrano, kol pirštas ant mygtuko
   const sig=JSON.stringify([ph,scr,lang,wl,G,laps,held,seen,nxo,mine,err,busy,names,adm,S,tick.k,code]);if(sig===last)return;
   // a roster change must not restart the reaction test
   if(ph==='react'&&draw.r===S.round&&!tick.k){last=sig;return}
